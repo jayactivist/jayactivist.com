@@ -7,10 +7,11 @@ BEGIN:VEVENT
 UID:go-grizz-90s-party-20261205@jayactivist.com
 DTSTAMP:20261130T015500Z
 DTSTART:20261206T020000Z
-DTEND:20261206T060000Z
+DTEND:20261206T070000Z
 SUMMARY:Go Grizz Foundation '90s Party (Jay Activist guest performance)
 LOCATION:The Masquerade at Underground Atlanta\, 75 Martin Luther King Jr Dr SW\, Atlanta\, GA 30303
-DESCRIPTION:Jay Activist guest performance at the Go Grizz Foundation '90s party raising funds for youth programming. Doors 9 PM. '90s attire encouraged. Tickets and donations on Eventbrite.
+DESCRIPTION:Jay Activist guest performance at the Go Grizz Foundation '90s party raising funds for youth programming. Doors 9 PM. '90s attire encouraged. Tickets: https://www.eventbrite.com/e/donated-in-full-tickets-2002981457458
+URL:https://www.eventbrite.com/e/donated-in-full-tickets-2002981457458
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
