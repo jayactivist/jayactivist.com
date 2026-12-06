@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>King of Hearts · Feb 13 — Early RSVP | Jay Activist</title>
-<meta name="description" content="Jay Activist live at Peters Street Station, Atlanta. Saturday, Feb 13, 2027. Doors 7 PM, show 8 PM. RSVP early to get the presale before anyone else.">
+<meta name="description" content="Jay Activist live at Peters Street Station, Atlanta. Saturday, Feb 13, 2027. Doors 7 PM, show 8 PM. Presale tickets on sale now.">
 <meta property="og:title" content="Jay Activist Live · King of Hearts · Sat Feb 13">
-<meta property="og:description" content="Crowns on, hearts out. A Valentine's night of live R&amp;B and the songs you'll want to say out loud. Peters Street Station, Atlanta. RSVP for the presale.">
+<meta property="og:description" content="Crowns on, hearts out. A Valentine's night of live R&amp;B and the songs you'll want to say out loud. Peters Street Station, Atlanta. Presale tickets on sale now.">
 <meta property="og:image" content="https://jayactivist.com/img/jay-activist-atlanta-rnb-singer-live-on-stage.jpg">
 <meta property="og:url" content="https://jayactivist.com/rsvp/">
 <meta name="twitter:card" content="summary_large_image">
@@ -130,6 +130,8 @@ input::placeholder{color:#8F6F6A}
 .btn2{border:1px solid var(--gold);border-radius:6px;color:var(--gold)}
 .btn2:hover{background:var(--gold);color:var(--paper)}
 .err{color:#FF8F84}
+.tix{display:inline-block;text-decoration:none;margin:0 0 22px}
+.tix-note{color:var(--gold);font-size:.95rem;margin:-10px 0 22px}
 .logo{white-space:nowrap}
 @media (max-width:600px){.card{padding-top:44px;box-shadow:6px 6px 0 var(--wine),0 0 0 6px var(--paper) inset,0 0 0 7px rgba(217,178,95,.35) inset;margin-right:6px}.logo{font-size:1rem;letter-spacing:.08em}}
 </style>
@@ -154,18 +156,21 @@ input::placeholder{color:#8F6F6A}
     <ul class="facts">
       <li><span class="label">When</span><b>Saturday, Feb 13, 2027 · Doors 7 PM · Show 8 PM</b></li>
       <li><span class="label">Where</span><b>Peters Street Station · Atlanta</b></li>
+      <li><span class="label">Presale</span><b>Pair $45 · Whole Crew (4) $80</b></li>
     </ul>
-    <p class="why">One night only, Peters Street Station becomes the court of hearts. Red and gold, live R&amp;B, and Jay front to back. Couples, singles and the whole crew are welcome. RSVP now and the presale comes to you first. No payment today. Want to catch Jay before then? <a href="/#shows">See other upcoming shows</a>.</p>
+    <a class="go tix" href="https://posh.vip/e/jay-activist-live-king-of-hearts-valentines-day-concert" target="_blank" rel="noopener">Get presale tickets</a>
+    <p class="tix-note">Presale is live on Posh. Pairs get a table and reserved seats.</p>
+    <p class="why">One night only, Peters Street Station becomes the court of hearts. Red and gold, live R&amp;B, and Jay front to back. Couples, singles and the whole crew are welcome. Presale tickets are live now. Not ready to buy yet? Join the list below and you'll get every show update first. Want to catch Jay before then? <a href="/#shows">See other upcoming shows</a>.</p>
     <p class="why">Part of the night supports the <a href="https://nceg.org" target="_blank" rel="noopener">National Collegiate Entertainers Group (NCEG)</a>, a nonprofit funding mentorship and scholarships for college creatives.</p>
   </section>
 
   <section class="card" aria-labelledby="rsvp-h">
     <div id="rsvp-box">
-      <h2 id="rsvp-h">Reserve your spot</h2>
-      <p class="sub">Takes 20 seconds. Texts are the fastest way to catch the presale.</p>
+      <h2 id="rsvp-h">Join the list</h2>
+      <p class="sub">Not buying yet? Takes 20 seconds. Texts are the fastest way to get show updates.</p>
       <form id="rsvp" novalidate>
         <label class="f"><span>First name</span><input type="text" id="r-name" autocomplete="given-name" maxlength="40" required placeholder="Your name"></label>
-        <label class="f"><span>Phone <i>(for the presale text)</i></span><input type="tel" id="r-phone" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="(404) 555-0123"></label>
+        <label class="f"><span>Phone <i>(for show updates)</i></span><input type="tel" id="r-phone" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="(404) 555-0123"></label>
         <label class="sms" id="r-sms-wrap" hidden><input type="checkbox" id="r-sms"><span>Yes, text me show updates and new music from Jay Activist. Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to opt out. Consent isn't required to RSVP.</span></label>
         <label class="f"><span>Email <i>(optional)</i></span><input type="email" id="r-email" autocomplete="email" placeholder="you@email.com"></label>
         <fieldset class="f">
@@ -186,13 +191,14 @@ input::placeholder{color:#8F6F6A}
         </fieldset>
         <button type="submit" class="go" id="r-go">Put me on the list</button>
         <p class="err" id="r-err" aria-live="polite"></p>
-        <p class="fine">RSVPing doesn't buy a ticket. Leave a phone number or an email so we can reach you. Adding an email joins Jay Activist's email list; unsubscribe anytime.</p>
+        <p class="fine">Joining the list doesn't buy a ticket. <a href="https://posh.vip/e/jay-activist-live-king-of-hearts-valentines-day-concert" target="_blank" rel="noopener">Get tickets on Posh</a>. Leave a phone number or an email so we can reach you. Adding an email joins Jay Activist's email list; unsubscribe anytime.</p>
       </form>
     </div>
     <div class="done" id="done" hidden>
       <p class="big">You're on the list.</p>
-      <p id="done-msg">Watch your texts. The presale and show updates come to you first.</p>
-      <p><b>Every king needs a court.</b> Send them the link so they get the presale too.</p>
+      <p id="done-msg">Watch your texts. Show updates come to you first.</p>
+      <p><a class="go tix" href="https://posh.vip/e/jay-activist-live-king-of-hearts-valentines-day-concert" target="_blank" rel="noopener">Lock in your tickets</a></p>
+      <p><b>Every king needs a court.</b> Send them the link so they can grab tickets too.</p>
       <div class="btns">
         <button type="button" class="btn2" id="share">Send to my +1</button>
         <a class="btn2" href="/problem/">Find out who's the problem</a>
@@ -259,7 +265,7 @@ input::placeholder{color:#8F6F6A}
     const finish=()=>{
       track('RSVP: submitted'); if(phone) track('RSVP: phone opt-in'); track('RSVP: '+city+', party '+party);
       $('rsvp-box').hidden=true; $('done').hidden=false;
-      $('done-msg').textContent = phone ? 'Watch your texts. The presale and show updates come to you first.' : 'Watch your inbox. The presale and show updates come to you first.';
+      $('done-msg').textContent = phone ? 'Watch your texts. Show updates come to you first.' : 'Watch your inbox. Show updates come to you first.';
     };
     if(!email){ setTimeout(finish,400); return; }
     const cb='rsvp_cb_'+Date.now(), s=document.createElement('script'); let done=false;
@@ -270,7 +276,7 @@ input::placeholder{color:#8F6F6A}
   });
 
   $('share').addEventListener('click', ()=>{
-    const text="Jay Activist's King of Hearts night, Sat Feb 13 at Peters Street Station. RSVP so we both get the presale:";
+    const text="Jay Activist's King of Hearts night, Sat Feb 13 at Peters Street Station. Presale tickets are live:";
     const url='https://jayactivist.com/rsvp/';
     track('RSVP: tapped share');
     if(navigator.share){ navigator.share({title:"Jay Activist · Valentine's show",text,url}).catch(()=>{}); return; }
