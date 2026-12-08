@@ -81,6 +81,9 @@ section{padding-block:clamp(72px,12vw,140px);border-top:1px solid var(--line)}
 .close .logo{width:120px;margin:0 auto 26px;opacity:.95}
 .close blockquote{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.5rem,3.6vw,2.2rem);margin:0 auto;max-width:28ch;line-height:1.25}
 .close .btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:36px}
+.trailer{text-align:center}
+.trailer .film{margin:26px auto 0;max-width:900px;border:1px solid var(--line)}
+.trailer p{margin:18px auto 0;color:var(--cream-soft);max-width:44ch}
 footer{border-top:1px solid var(--line);padding-block:28px;font-size:.8rem;color:var(--cream-soft)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 footer a{text-decoration:none}
@@ -106,6 +109,17 @@ footer a:hover{color:var(--cream)}
     <span class="scroll" aria-hidden="true"></span>
   </div>
 
+  <section class="trailer" id="trailer">
+    <div class="wrap">
+      <span class="label rose">The trailer</span>
+      <div class="film">
+        <video controls playsinline preload="metadata" poster="../img/tdwda/tdwda-001-trailer-cover.jpg" width="1440" height="1080" style="width:100%;height:auto;display:block;aspect-ratio:4/3;background:#171311">
+          <source src="../img/tdwda/tdwda-001-trailer.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p>Collection 001. Out now.</p>
+    </div>
+  </section>
   <section class="manifesto" id="manifesto">
     <div class="wrap">
       <span class="label rose">The manifesto</span>
