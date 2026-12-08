@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Til Death We Do Art (TDWDA) | A Jay Activist brand</title>
+<meta name="description" content="Til Death We Do Art is a promise to the work. TDWDA is a brand for creatives by Jay Activist. Collection 001 is out now.">
+<meta property="og:title" content="Til Death We Do Art · TDWDA">
+<meta property="og:description" content="A promise to the work. A brand for creatives by Jay Activist.">
+<meta property="og:image" content="https://jayactivist.com/img/jay-activist-tdwda-hoodie-black.jpg">
+<meta property="og:url" content="https://jayactivist.com/tdwda/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0b0a">
+<link rel="icon" href="../img/tdwda/tdwda-logo-cream.png">
+<link rel="canonical" href="https://jayactivist.com/tdwda/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700&display=swap">
+<style>
+:root{
+  --black:#0d0b0a; --black-2:#171311; --cream:#f3ebdd; --cream-soft:#c9bba6; --sand:#cdb89a;
+  --rose:#b3121f; --rose-bright:#d8323d; --leaf:#4f8a55; --line:rgba(243,235,221,.16);
+  --serif:"Cormorant Garamond", Georgia, serif;
+  --sans:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--cream);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:clamp(20px,5vw,48px)}
+.label{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--cream-soft)}
+.label.rose{color:var(--rose-bright)}
+
+.top{position:absolute;inset:0 0 auto 0;z-index:2}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:20px}
+.top a{text-decoration:none;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--cream-soft)}
+.top a:hover{color:var(--cream)}
+.top nav{display:flex;gap:clamp(16px,3vw,32px)}
+
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:110px 0 70px;position:relative;
+  background:radial-gradient(60% 50% at 50% 45%, #1d1715 0%, var(--black) 70%)}
+.hero .logo{width:min(58vw,300px);margin:0 auto 34px;animation:rise 1.4s ease both}
+.hero h1{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(1.6rem,4vw,2.4rem);line-height:1.2;margin:0 0 14px}
+.hero p{margin:0 auto;max-width:44ch;color:var(--cream-soft)}
+.scroll{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);width:1px;height:48px;background:linear-gradient(var(--cream-soft),transparent)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+section{padding-block:clamp(72px,12vw,140px);border-top:1px solid var(--line)}
+.manifesto{text-align:center}
+.manifesto .lines{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,5vw,3.4rem);line-height:1.15;margin:22px 0 0}
+.manifesto .lines span{display:block}
+.manifesto .lines em{color:var(--rose-bright)}
+.manifesto .body{max-width:58ch;margin:36px auto 0;color:var(--cream-soft);font-size:1.05rem}
+
+.meaning{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,48px);margin-top:40px}
+@media (max-width:760px){.meaning{grid-template-columns:1fr}}
+.meaning div{border-top:2px solid var(--rose);padding-top:20px}
+.meaning h3{font-family:var(--serif);font-weight:600;font-size:1.7rem;margin:0 0 8px;line-height:1.1}
+.meaning p{margin:0;color:var(--cream-soft)}
+
+.for{text-align:center}
+.for h2,.collection h2{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:18px 0 0}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:34px auto 0;max-width:760px;padding:0;list-style:none}
+.tags li{border:1px solid var(--line);padding:9px 18px;border-radius:999px;font-size:.92rem;color:var(--cream)}
+
+.collection .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,28px);margin-top:40px}
+@media (max-width:640px){.collection .grid{grid-template-columns:1fr}}
+.collection figure{margin:0;background:var(--cream);aspect-ratio:1/1;overflow:hidden}
+.collection figure.dark{background:var(--black-2)}
+.collection figure img{width:100%;height:100%;object-fit:cover}
+.row{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between;margin-top:28px}
+.row p{margin:0;color:var(--cream-soft)}
+.btn{display:inline-block;text-decoration:none;font-size:.8rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:16px 30px;background:var(--cream);color:var(--black);transition:background .2s}
+.btn:hover{background:#fff}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid var(--cream-soft)}
+.btn.ghost:hover{border-color:var(--cream);background:transparent}
+
+.close{text-align:center}
+.close .logo{width:120px;margin:0 auto 26px;opacity:.95}
+.close blockquote{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.5rem,3.6vw,2.2rem);margin:0 auto;max-width:28ch;line-height:1.25}
+.close .btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:36px}
+footer{border-top:1px solid var(--line);padding-block:28px;font-size:.8rem;color:var(--cream-soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer a{text-decoration:none}
+footer a:hover{color:var(--cream)}
+@media (prefers-reduced-motion:reduce){.hero .logo{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="/">Jay Activist</a>
+    <nav><a href="#manifesto">The brand</a><a href="/merch/">Shop</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <img class="logo" src="../img/tdwda/tdwda-logo-cream.png" alt="Til Death We Do Art logo: cream script with a red rose and green leaves" width="900" height="1062" fetchpriority="high">
+      <h1>A promise to the work.</h1>
+      <p>TDWDA is for the ones who keep creating when nobody's watching, nobody's paying, and nobody gets it yet.</p>
+    </div>
+    <span class="scroll" aria-hidden="true"></span>
+  </div>
+
+  <section class="manifesto" id="manifesto">
+    <div class="wrap">
+      <span class="label rose">The manifesto</span>
+      <p class="lines">
+        <span>Some people make art</span>
+        <span>when it's convenient.</span>
+        <span>We made a <em>vow</em>.</span>
+      </p>
+      <p class="body">Til Death We Do Art takes the oldest promise there is and gives it to the craft. Not a phase, not a hobby, not something we'll get back to someday. The studio, the open mic, the sketchbook, the late nights and the early mornings, for better or worse. Til death.</p>
+      <div class="meaning">
+        <div><h3>The script</h3><p>Written by hand, never by template. Everything we put our name on should feel personal.</p></div>
+        <div><h3>The rose</h3><p>Beauty that costs something. It grows through thorns, and so does the work.</p></div>
+        <div><h3>The vow</h3><p>Commitment over hype. Showing up for your art the way you'd show up for someone you love.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="for">
+    <div class="wrap">
+      <span class="label">Who it's for</span>
+      <h2>Creatives, all the way through.</h2>
+      <ul class="tags">
+        <li>Artists</li><li>Singers</li><li>Rappers</li><li>Poets</li><li>Painters</li><li>Designers</li>
+        <li>Dancers</li><li>Photographers</li><li>Filmmakers</li><li>Writers</li><li>Stylists</li><li>Anyone who builds</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="collection">
+    <div class="wrap">
+      <span class="label rose">Collection 001</span>
+      <h2>Wear the vow.</h2>
+      <div class="grid">
+        <figure class="dark"><img src="../img/tdwda/tdwda-hoodie-black.jpg" alt="Black TDWDA hoodie with cream script and a red rose" width="900" height="900" loading="lazy"></figure>
+        <figure><img src="../img/tdwda/tdwda-hoodie-sand.jpg" alt="Sand TDWDA hoodie with black script and a red rose" width="900" height="900" loading="lazy"></figure>
+      </div>
+      <div class="row">
+        <p>The first drop: heavyweight hoodies in black and sand.</p>
+        <a class="btn" href="/merch/">Shop Collection 001</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="close">
+    <div class="wrap">
+      <img class="logo" src="../img/tdwda/tdwda-logo-cream.png" alt="" width="900" height="1062" loading="lazy">
+      <blockquote>Whatever you make, make it like you mean forever.</blockquote>
+      <div class="btns">
+        <a class="btn" href="/merch/">Shop</a>
+        <a class="btn ghost" href="/">Hear the music</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Til Death We Do Art · A Jay Activist brand · Atlanta</span>
+    <span><a href="https://www.instagram.com/thejayactivist/">Instagram</a> &nbsp;·&nbsp; <a href="/">jayactivist.com</a></span>
+  </div>
+</footer>
+
+<!-- Analytics: GoatCounter (no cookies). Dashboard: https://jayactivist.goatcounter.com -->
+<script data-goatcounter="https://jayactivist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
