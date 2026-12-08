@@ -175,6 +175,17 @@ h1,h2,h3{text-wrap:balance;margin:0}
 
 .shows-empty b{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,3.4vw,2rem);color:var(--flame);line-height:1.1}
 .shows-empty .listen{margin-top:6px}
+.merch-lede{max-width:62ch;margin:0 0 24px;color:var(--ink-soft)}
+.merch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+@media (max-width:640px){.merch-grid{grid-template-columns:1fr}}
+.merch-card{display:grid;gap:10px;border:3px solid var(--ink);background:var(--paper-2);box-shadow:6px 6px 0 var(--flame);padding:16px}
+.merch-card .ph{display:block;background:#fff;border:2px solid var(--ink);aspect-ratio:1/1;overflow:hidden}
+.merch-card .ph img{display:block;width:100%;height:100%;object-fit:contain}
+.merch-card h3{margin:4px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.1}
+.merch-card .meta{font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.merch-card .price{font-weight:800;font-size:1.15rem}
+.merch-card .listen{justify-self:start}
+.merch-note{margin:22px 0 0;font-size:.9rem;color:var(--ink-soft)}
 .show-note{margin:22px 0 0;color:var(--ink-soft)}
 .show-note .sel{font-family:var(--mono);color:var(--ink);user-select:all;overflow-wrap:anywhere}
 @media (max-width:620px){.show{grid-template-columns:auto minmax(0,1fr)}.show-tag{justify-self:start;grid-column:2}}
@@ -431,7 +442,7 @@ footer a:hover{text-decoration:underline}
         <li><a href="#videos">Videos</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#listeners">Listeners</a></li>
-        <li><a href="https://jay-activist-store.myshopify.com/" target="_blank" rel="noopener">Store</a></li>
+        <li><a href="https://jay-activist-store.myshopify.com/collections/all?sort_by=price-descending" target="_blank" rel="noopener">Store</a></li>
         <li>
           <details id="social-menu">
             <summary>Social</summary>
@@ -520,6 +531,34 @@ footer a:hover{text-decoration:underline}
         </li>
       </ul>
       <p class="show-note">Want Jay Activist in your city? Booking: <span class="sel">jayactivistmanagement@gmail.com</span></p>
+    </div>
+  </section>
+
+  <section class="sec merch" id="merch">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Merch</h2>
+        <a class="viewall" href="https://jay-activist-store.myshopify.com/search?q=TDWDA+Hoodie&amp;type=product" target="_blank" rel="noopener">Shop the drop</a>
+      </div>
+      <span class="label kicker">TDWDA 001 · Out now</span>
+      <p class="merch-lede">Til Death We Do Art, Collection 001. The first TDWDA drop: heavyweight hoodies in black and sand, $50.</p>
+      <div class="merch-grid">
+        <article class="merch-card">
+          <a class="ph" href="https://jay-activist-store.myshopify.com/products/tdwda-hoodie-black" target="_blank" rel="noopener"><img src="img/jay-activist-tdwda-hoodie-black.jpg" alt="Black TDWDA hoodie with cream Til Death We Do Art script and a red rose" width="900" height="900" loading="lazy"></a>
+          <h3>TDWDA Hoodie · Black</h3>
+          <span class="meta">Heavyweight · S–4XL</span>
+          <span class="price">$50</span>
+          <a class="listen" href="https://jay-activist-store.myshopify.com/products/tdwda-hoodie-black" target="_blank" rel="noopener">Shop black</a>
+        </article>
+        <article class="merch-card">
+          <a class="ph" href="https://jay-activist-store.myshopify.com/products/tdwda-hoodie-sand" target="_blank" rel="noopener"><img src="img/jay-activist-tdwda-hoodie-sand.jpg" alt="Sand TDWDA hoodie with black Til Death We Do Art script and a red rose" width="900" height="900" loading="lazy"></a>
+          <h3>TDWDA Hoodie · Sand</h3>
+          <span class="meta">Heavyweight · XS–3XL</span>
+          <span class="price">$50</span>
+          <a class="listen" href="https://jay-activist-store.myshopify.com/products/tdwda-hoodie-sand" target="_blank" rel="noopener">Shop sand</a>
+        </article>
+      </div>
+      <p class="merch-note">Made to order. Ships in 7–10 business days.</p>
     </div>
   </section>
 
@@ -691,7 +730,7 @@ footer a:hover{text-decoration:underline}
         <a href="https://www.instagram.com/thejayactivist/" target="_blank" rel="noopener">Instagram <span>@thejayactivist</span></a>
         <a href="https://www.tiktok.com/@jayactivist" target="_blank" rel="noopener">TikTok <span>@jayactivist</span></a>
         <a href="https://soundcloud.com/jayactivist" target="_blank" rel="noopener">SoundCloud <span>jayactivist</span></a>
-        <a class="store" href="https://jay-activist-store.myshopify.com/" target="_blank" rel="noopener" style="grid-column:1/-1">Merch store <span>Shop now</span></a>
+        <a class="store" href="https://jay-activist-store.myshopify.com/collections/all?sort_by=price-descending" target="_blank" rel="noopener" style="grid-column:1/-1">Merch store <span>Shop now</span></a>
       </div>
     </div>
   </section>
@@ -718,7 +757,7 @@ footer a:hover{text-decoration:underline}
           <li><a href="https://www.youtube.com/@JayActivist1" target="_blank" rel="noopener">YouTube</a></li>
           <li><a href="https://www.instagram.com/thejayactivist/" target="_blank" rel="noopener">Instagram</a></li>
           <li><a href="https://www.tiktok.com/@jayactivist" target="_blank" rel="noopener">TikTok</a></li>
-          <li><a href="https://jay-activist-store.myshopify.com/" target="_blank" rel="noopener">Store</a></li>
+          <li><a href="https://jay-activist-store.myshopify.com/collections/all?sort_by=price-descending" target="_blank" rel="noopener">Store</a></li>
           <li><a href="#follow">Email list</a></li>
         </ul>
       </div>
@@ -1271,7 +1310,7 @@ function jaEmailSuggest(e){
     if(href.includes('mailchi.mp')) return 'Email signup click';
     if(href.includes('.ics')||href.includes('calendar.google')) return 'Calendar: '+name;
     if(href.includes('/concert')||href.includes('posh.vip')) return 'Tickets: '+name;
-    if(href.includes('myshopify')) return 'Store click';
+    if(href.includes('myshopify')) return href.includes('tdwda-hoodie-black')?'Merch: TDWDA Hoodie Black':href.includes('tdwda-hoodie-sand')?'Merch: TDWDA Hoodie Sand':'Merch: Shop the drop';
     if(href.includes('youtube.com/watch')) return 'Video: '+name;
     if(href.includes('ffm.to')||href.includes('music.apple.com/us/album')) return 'Stream: '+(card?name:(href.includes('youtheproblem')?"Maybe I'm the Problem":href.includes('loseyouagain')?'Lose You Again':name));
     try{ return 'Outbound: '+new URL(href).hostname.replace('www.','') }catch(e){ return 'Outbound click' }
