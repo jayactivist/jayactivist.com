@@ -137,8 +137,8 @@ footer a{text-decoration:none}
           <div><label for="a-size">Hoodie size</label>
             <select id="a-size"><option>S</option><option selected>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL</option></select></div>
         </div>
-        <div><label for="a-meaning">What does "Til Death We Do Art" mean to you?</label><textarea id="a-meaning" required></textarea></div>
-        <div><label for="a-plan">How would you push the hoodie?</label><textarea id="a-plan" required placeholder="Where you'd post, who you'd put on, events you'd wear it to…"></textarea></div>
+        <div><label for="a-meaning">What does "Til Death We Do Art" mean to you?</label><textarea id="a-meaning" required maxlength="700"></textarea></div>
+        <div><label for="a-plan">How would you push the hoodie?</label><textarea id="a-plan" required maxlength="700" placeholder="Where you'd post, who you'd put on, events you'd wear it to…"></textarea></div>
         <label class="check"><input type="checkbox" id="a-sms"> <span>It's cool to text me about my application and the ambassador program. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
         <p class="err" id="a-err" role="alert"></p>
         <button class="btn" id="a-go" type="submit">Submit application</button>
@@ -176,8 +176,11 @@ footer a{text-decoration:none}
     err.textContent=''; btn.disabled=true; btn.textContent='Sending…';
 
     const sms=$('a-sms').checked;
-    const answers=['City/school: '+(city||'-'),'Instagram: '+(ig||'-'),'TikTok: '+(tt||'-'),'Followers: '+$('a-followers').value,
-      'Hoodie size: '+$('a-size').value,'What TDWDA means: '+meaning,'How they would push it: '+plan];
+    // The sheet script keeps at most 200 characters per cell and 10 answer cells,
+    // so long answers are split into numbered pieces of up to 185 characters each.
+    const pieces=(label,txt)=>{ const out=[]; for(let i=0;i<txt.length;i+=185) out.push(txt.slice(i,i+185)); return out.map((c,k)=>label+(out.length>1?' '+(k+1)+'/'+out.length:'')+': '+c); };
+    const answers=[('City/school: '+(city||'-')+' | IG: '+(ig||'-')+' | TikTok: '+(tt||'-')+' | Followers: '+$('a-followers').value+' | Size: '+$('a-size').value).slice(0,200)]
+      .concat(pieces('Means',meaning.slice(0,700)), pieces('Push',plan.slice(0,700)));
     const body=JSON.stringify({name,email,phone,sms_consent:sms?'yes':'no',consent_at:sms?new Date().toISOString():'',
       score:'',rank:'',verdict:'',answers,source:'tdwda-ambassador-application'});
     const finish=()=>{
