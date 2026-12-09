@@ -103,7 +103,12 @@ section{padding-block:clamp(40px,6vw,72px)}
 
 .tracks{display:grid;gap:12px}
 .tracks iframe{width:100%;height:152px;border:0;border-radius:12px}
-.vids{display:grid;gap:18px}
+.vids{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.vids .vid:first-child{grid-column:1/-1}
+.vids .vid:not(:first-child) span{font-size:.8rem;left:10px;right:10px;bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vids .vid:not(:first-child) i{width:48px;height:34px;border-radius:9px}
+.vids .vid:not(:first-child) i::after{left:19px;top:10px;border-left-width:13px;border-top-width:7px;border-bottom-width:7px}
+@media (max-width:520px){.vids{grid-template-columns:1fr}}
 .vid{position:relative;display:block;width:100%;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;aspect-ratio:16/9;background:#000;overflow:hidden;border:0}
 .vid img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:opacity .2s}
 .vid:hover img{opacity:1}
@@ -164,12 +169,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
         <h2 class="tab">Career highlights</h2>
         <ul>
           <li>Opening act for Sexyy Red &amp; Mariah the Scientist at Pantherpalooza (GSU)</li>
-          <li>100K streams on Apple Music</li>
+          <li>200K streams on Apple Music</li>
           <li>Headlined Actifest (2023), ~100 tickets sold</li>
           <li>5.8K monthly listeners on Spotify (Nov 2026)</li>
           <li>Auditioned for Netflix's <em>Rhythm + Flow</em> Season 2</li>
           <li>Performed at Holidaypalooza at SXSW (2025)</li>
-          <li>Headlining <em>King of Hearts</em> at Peters Street Station, Atlanta (Feb 13, 2027), a benefit show for NCEG</li>
+          <li>Headlining <em>Jay Activist Live: King of Hearts</em>, a Valentine’s concert at Peters Street Station, Atlanta (Sat, Feb 13, 2027 · 8 PM) benefiting NCEG. Presale live: <a href="https://posh.vip/e/jay-activist-live-king-of-hearts-valentines-day-concert" target="_blank" rel="noopener">tickets</a></li>
+          <li>Launched <em>TDWDA 001</em> (Til Death We Do Art), his own merch line, in Dec 2026: <a href="/merch/">shop the collection</a></li>
         </ul>
 
         <h2 class="tab" style="margin-top:30px">Social media</h2>
@@ -215,9 +221,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
       <div>
         <h2 class="tab">YouTube</h2>
         <div class="vids">
-          <button class="vid" type="button" data-yt="pspQSCAQSA0" aria-label="Play Jay Activist – Lose You Again (ft. Kaliyah Lyric) official music video"><img src="https://i.ytimg.com/vi/pspQSCAQSA0/hqdefault.jpg" alt="Jay Activist – Lose You Again music video" loading="lazy"><i></i><span>Jay Activist – Lose You Again ft. Kaliyah Lyric (Official Video)</span></button>
-          <button class="vid" type="button" data-yt="MLywlACh5p4" aria-label="Play Jay Activist – Tonight (Official Visualizer)"><img src="https://i.ytimg.com/vi/MLywlACh5p4/hqdefault.jpg" alt="Jay Activist – Tonight official visualizer" loading="lazy"><i></i><span>Jay Activist – Tonight (Official Visualizer)</span></button>
-          <button class="vid" type="button" data-yt="hJyDG1z70o8" aria-label="Play Jay Activist – Sugar Honey Iced Tea"><img src="https://i.ytimg.com/vi/hJyDG1z70o8/hqdefault.jpg" alt="Jay Activist – Sugar Honey Iced Tea video" loading="lazy"><i></i><span>Jay Activist – Sugar Honey Iced Tea</span></button>
+          <button class="vid" type="button" data-yt="NkQpI4W0NTc" aria-label="Play Jay Activist – 7PM in Cumberland (Official Lyric Video)"><img src="https://i.ytimg.com/vi/NkQpI4W0NTc/hqdefault.jpg" alt="Jay Activist – 7PM in Cumberland official lyric video" loading="lazy"><i></i><span>Jay Activist – 7PM in Cumberland (Official Lyric Video)</span></button>
+          <button class="vid" type="button" data-yt="DAsVwH232Zc" aria-label="Play Jay Activist – Int’l Players Anthem (Remix) (Official Visualizer)"><img src="https://i.ytimg.com/vi/DAsVwH232Zc/hqdefault.jpg" alt="Jay Activist – Int’l Players Anthem remix official visualizer" loading="lazy"><i></i><span>Int’l Players Anthem (Remix)</span></button>
+          <button class="vid" type="button" data-yt="pspQSCAQSA0" aria-label="Play Jay Activist – Lose You Again (ft. Kaliyah Lyric) official music video"><img src="https://i.ytimg.com/vi/pspQSCAQSA0/hqdefault.jpg" alt="Jay Activist – Lose You Again music video" loading="lazy"><i></i><span>Lose You Again ft. Kaliyah Lyric</span></button>
+          <button class="vid" type="button" data-yt="MLywlACh5p4" aria-label="Play Jay Activist – Tonight (Official Visualizer)"><img src="https://i.ytimg.com/vi/MLywlACh5p4/hqdefault.jpg" alt="Jay Activist – Tonight official visualizer" loading="lazy"><i></i><span>Tonight (Visualizer)</span></button>
+          <button class="vid" type="button" data-yt="hJyDG1z70o8" aria-label="Play Jay Activist – Sugar Honey Iced Tea"><img src="https://i.ytimg.com/vi/hJyDG1z70o8/hqdefault.jpg" alt="Jay Activist – Sugar Honey Iced Tea video" loading="lazy"><i></i><span>Sugar Honey Iced Tea</span></button>
         </div>
       </div>
     </div>
