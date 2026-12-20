@@ -14,7 +14,7 @@
 <link rel="canonical" href="https://jayactivist.com/merch/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Manrope:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>
 :root{
   --paper:#fbe9d8; --paper-2:#f6d9bf; --ink:#3a0d12; --ink-soft:#6e3a34;
@@ -57,6 +57,29 @@ h1,h3{text-wrap:balance;margin:0}
 .listen.ghost{background:var(--paper);color:var(--ink)}
 .foot{max-width:860px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:28px;font-size:.9rem;color:var(--ink-soft)}
 @media (max-width:640px){.card .listen{justify-self:stretch;text-align:center}}
+</style>
+<style>/* restyle 2026-12: dark look to match the homepage */
+:root:not(#_),:root[data-theme]:not(#_){--paper:#0d0a09;--paper-2:#1a1411;--ink:#f3ebe3;--ink-soft:#b9aca1;--flame:#c93420;--cream:#fff;--oxblood:#0d0a09;--line:#2f2621;--display:Anton,Impact,"Arial Narrow",sans-serif;--body:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+html,body{background:#0d0a09}
+body{color:#f3ebe3}
+:focus-visible{outline-color:#f0a38f}
+.bar{background:#0d0a09;border-bottom:1px solid #2f2621}
+.logo{font-family:Anton,Impact,sans-serif;color:#f3ebe3;text-transform:uppercase;font-size:24px}
+.listen{border:1px solid #c93420;border-radius:3px;box-shadow:none;letter-spacing:0;text-transform:none;font-weight:700;font-size:16px;padding:15px 28px;color:#fff}
+.listen:hover{transform:none;box-shadow:none;background:#b02c1a;border-color:#b02c1a}
+.listen.ghost{background:transparent;border-color:#7d6e64;color:#f3ebe3}
+.listen.ghost:hover{background:transparent;border-color:#f3ebe3}
+:root:not(#_){--mono:Manrope,system-ui,sans-serif}
+.nav{font-size:15px;letter-spacing:0;text-transform:none;font-weight:600}
+.kicker{background:none;color:#a89a8f;padding:0;font-size:14px;letter-spacing:.08em}
+.head h1{font-family:Anton,Impact,sans-serif;text-transform:uppercase;color:#f3ebe3;font-size:clamp(44px,6vw,80px);line-height:1.02}
+.head p,.meta,.foot{color:#a89a8f}
+.card{border:0;background:none;box-shadow:none;padding:0;gap:6px}
+.card .ph{background:#d6ccc2;border:0;margin-bottom:6px}
+.card .ph img{mix-blend-mode:multiply;object-fit:cover}
+.card h3{font-family:Manrope,sans-serif;font-weight:700;font-size:18px}
+.meta{font-size:15px;letter-spacing:0;text-transform:none}
+.card .listen{margin-top:8px}
 </style>
 </head>
 <body>

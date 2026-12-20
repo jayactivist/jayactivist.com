@@ -14,7 +14,7 @@
 <link rel="canonical" href="https://jayactivist.com/problem/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Manrope:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Shrikhand&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: label-style artist home. Slim top bar, split release banner, Music grid (+features), Videos grid, listener map, the game, Follow, footer. */
 :root{
@@ -355,6 +355,25 @@ main{flex:1}
 @media (max-width:370px){.menu.solo li:first-child{display:none}}
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
+<style>/* restyle 2026-12: dark look to match the homepage */
+:root:not(#_),:root[data-theme]:not(#_){--paper:#0d0a09;--paper-2:#1a1411;--ink:#f3ebe3;--ink-soft:#b9aca1;--flame:#c93420;--cream:#fff;--oxblood:#0d0a09;--line:#2f2621;--display:Anton,Impact,"Arial Narrow",sans-serif;--body:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+html,body{background:#0d0a09}
+body{color:#f3ebe3}
+:focus-visible{outline-color:#f0a38f}
+.bar{background:#0d0a09;border-bottom:1px solid #2f2621}
+.logo{font-family:Anton,Impact,sans-serif;color:#f3ebe3;text-transform:uppercase;font-size:24px}
+.listen{border:1px solid #c93420;border-radius:3px;box-shadow:none;letter-spacing:0;text-transform:none;font-weight:700;font-size:16px;padding:15px 28px;color:#fff}
+.listen:hover{transform:none;box-shadow:none;background:#b02c1a;border-color:#b02c1a}
+.listen.ghost{background:transparent;border-color:#7d6e64;color:#f3ebe3}
+.listen.ghost:hover{background:transparent;border-color:#f3ebe3}
+.menu a{font-family:Manrope,sans-serif;font-size:15px;letter-spacing:0;text-transform:none;font-weight:600}
+.menu.solo .cta,.menu .cta{background:#c93420;border:0;border-radius:3px;color:#fff;padding:10px 16px}
+.menu .cta:hover{background:#b02c1a}
+.problem{--display:Shrikhand,Georgia,serif;background:#0d0a09;border-bottom:0}
+.problem .sec-head h2{font-family:Anton,Impact,sans-serif;text-transform:uppercase;color:#f3ebe3;font-size:clamp(36px,5vw,64px);line-height:1.05}
+.solo-foot{background:#0d0a09;border-top:1px solid #2f2621;font-family:Manrope,sans-serif;font-size:15px;color:#a89a8f}
+.solo-foot a{color:#f3ebe3}
+</style>
 </head>
 <body>
 
