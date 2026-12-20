@@ -77,7 +77,8 @@ h3{font-size:18px;font-weight:700}
 /* hero */
 .hero{position:relative;overflow:hidden;height:clamp(760px,62vw,920px)}
 .shot{position:absolute;inset:0 0 0 auto;width:max(60%,min(100%,640px))}
-.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 34%}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+@media (max-width:1000px){.shot{width:max(60%,min(100%,560px))}.shot img{top:-20%;height:120%;object-position:62% 50%}}
 .shot::before,.shot::after{content:"";position:absolute;bottom:0;z-index:1}
 .shot::before{left:-2px;top:0;width:clamp(0px,calc(100vw - 720px),420px);background:linear-gradient(90deg,var(--bg) 3%,rgba(13,10,9,0))}
 .shot::after{left:0;right:0;height:62%;background:linear-gradient(0deg,var(--bg) 6%,rgba(13,10,9,.78) 45%,rgba(13,10,9,0))}
@@ -172,7 +173,7 @@ footer nav a:hover{color:var(--ink);text-decoration:underline}
 <body>
 
 <header class="hero" id="top">
-  <div class="shot" id="shows"><img src="img/jay-activist-atlanta-rapper-press-photo-singing.jpg" alt="Jay Activist smiling into a microphone under a spotlight" width="1200" height="1800" fetchpriority="high"></div>
+  <div class="shot" id="shows"><img src="img/jay-activist-atlanta-rnb-singer-live-on-stage.jpg" alt="Jay Activist singing into a mic on stage beside a red neon sign" width="1000" height="1500" fetchpriority="high"></div>
   <div class="nav pad">
     <a class="logo" href="#top">Jay Activist</a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-menu">Menu</button>
@@ -299,7 +300,7 @@ footer nav a:hover{color:var(--ink);text-decoration:underline}
 
   <section class="sec pad" id="booking">
     <div class="two" id="about">
-      <img class="sq" style="object-position:50% 62%" src="img/jay-activist-atlanta-rnb-singer-live-on-stage.jpg" alt="Jay Activist singing live on stage in Atlanta" width="1000" height="1500" loading="lazy">
+      <img class="sq" style="object-position:50% 45%" src="img/jay-activist-atlanta-rapper-press-photo-singing.jpg" alt="Jay Activist smiling into a microphone under a spotlight" width="1200" height="1800" loading="lazy">
       <div class="stack">
         <h2>He didn't wait for a moment, he built one</h2>
         <p class="body">Southside Atlanta artist moving between R&amp;B and rap, telling stories about love, ambition, situationships and growth.</p>
