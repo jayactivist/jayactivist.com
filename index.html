@@ -36,7 +36,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Shrikhand&family=IBM+Plex+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&display=swap">
 <style>
 /* Dark, cinematic artist home. Show first, then the release, music, videos, merch, listener map, booking, signup. */
 :root{--bg:#0d0a09;--ink:#f3ebe3;--soft:#b9aca1;--mute:#a89a8f;--line:#2f2621;--edge:#7d6e64;--red:#c93420;--dot:#d84c36;--land:#2c201a;
@@ -98,7 +98,18 @@ h3{font-size:18px;font-weight:700}
 /* release */
 .release h2{font-size:clamp(44px,6vw,88px);line-height:1}
 .quiz{width:100%;border-top:1px solid var(--line);margin-top:14px;padding-top:24px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.quiz h3{font-size:22px}
+.case{position:relative;overflow:hidden;display:block;width:100%;max-width:440px;background:#22060a;color:#fbe9d8;border:3px solid #eeb240;text-decoration:none;text-align:center}
+.case-rays{position:absolute;inset:-60%;pointer-events:none;background:repeating-conic-gradient(rgba(217,80,31,.22) 0deg 7deg,transparent 7deg 14deg);-webkit-mask:radial-gradient(circle,#000 0 22%,transparent 62%);mask:radial-gradient(circle,#000 0 22%,transparent 62%);animation:case-spin 160s linear infinite}
+@keyframes case-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.case-rays{animation:none}}
+.case-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 20px 22px}
+.case-stamp{font:600 11px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:#eeb240;border:2px solid #eeb240;padding:5px 9px;transform:rotate(-3deg)}
+.case-title{font:400 clamp(30px,4vw,40px)/.98 Shrikhand,Georgia,serif;color:#fbe9d8;text-shadow:.05em .05em 0 #d9501f;transform:rotate(-2deg)}
+.case-title em{font-style:normal;color:#eeb240}
+.case-sub{max-width:30ch;font-size:15px;line-height:1.45}
+.case-start{margin-top:4px;padding:12px 24px;background:#d9501f;color:#fff8ef;border:3px solid #fbe9d8;box-shadow:5px 5px 0 #eeb240;font:800 15px var(--body);letter-spacing:.08em;text-transform:uppercase;transition:transform .12s,box-shadow .12s}
+.case:hover .case-start{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #eeb240}
+.case-meta{font:11px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
 
 /* music, videos, merch */
 .covers,.hoods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,32px)}
@@ -215,9 +226,16 @@ footer nav a:hover{color:var(--ink);text-decoration:underline}
         <p class="body">The new super single. Three tracks, self-produced: Maybe I'm the Problem, Art of Seduction Interlude, Feel Alive.</p>
         <a class="btn" href="https://ffm.to/youtheproblem" target="_blank" rel="noopener">Listen now</a>
         <div class="quiz">
-          <h3>Or are you the problem?</h3>
-          <p class="body">10 situationships. Answer honestly, get your verdict and your Problem Score.</p>
-          <a class="link" href="/problem/">Start the test</a>
+          <a class="case" href="/problem/" aria-label="Are you the problem? Take the test">
+            <span class="case-rays" aria-hidden="true"></span>
+            <span class="case-in">
+              <span class="case-stamp">Case file · Confidential</span>
+              <span class="case-title">Are <em>you</em> the problem?</span>
+              <span class="case-sub">10 situationships. Answer honestly. Get your verdict and your Problem Score.</span>
+              <span class="case-start">Start the test</span>
+              <span class="case-meta">Takes about a minute</span>
+            </span>
+          </a>
         </div>
       </div>
     </div>
