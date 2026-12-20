@@ -9,6 +9,7 @@
 <meta property="og:image" content="https://jayactivist.com/img/jay-activist-maybe-im-the-problem-cover-art.jpg">
 <meta property="og:url" content="https://jayactivist.com/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0a09">
 <link rel="icon" href="img/jay-activist-maybe-im-the-problem-cover-art.jpg">
 <title>Jay Activist</title>
 <link rel="canonical" href="https://jayactivist.com/">
@@ -35,738 +36,313 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Manrope:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: label-style artist home. Slim top bar, split release banner, Music grid (+features), Videos grid, listener map, the game, Follow, footer. */
-:root{
-  --paper:#fbe9d8; --paper-2:#f6d9bf; --ink:#3a0d12; --ink-soft:#6e3a34;
-  --flame:#d2481c; --gold:#e4a72b; --line:#3a0d1233; --land:#efcfae; --border-land:#fbe9d8;
-  --ray-a:#f3c58f; --ray-b:#fbe9d8;
-  --cream:#fff8ef; --oxblood:#3a0d12;
-  --display:"Shrikhand", Georgia, serif;
-  --body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#1e0a10; --paper-2:#2b1018; --ink:#fbe3cb; --ink-soft:#d6ae96;
-  --flame:#f06a35; --gold:#f0b94a; --line:#fbe3cb26; --land:#3a1820; --border-land:#1e0a10; --ray-a:#3a1219; --ray-b:#1e0a10; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --paper:#1e0a10; --paper-2:#2b1018; --ink:#fbe3cb; --ink-soft:#d6ae96;
-  --flame:#f06a35; --gold:#f0b94a; --line:#fbe3cb26; --land:#3a1820; --border-land:#1e0a10; --ray-a:#3a1219; --ray-b:#1e0a10; color-scheme:dark}
-
+/* Dark, cinematic artist home. Show first, then the release, music, videos, merch, listener map, booking, signup. */
+:root{--bg:#0d0a09;--ink:#f3ebe3;--soft:#b9aca1;--mute:#a89a8f;--line:#2f2621;--edge:#7d6e64;--red:#c93420;--dot:#d84c36;--land:#2c201a;
+  --display:Anton,Impact,"Arial Narrow",sans-serif;--body:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1rem;line-height:1.55;margin:0}
+[hidden]{display:none!important}
+html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);padding-bottom:env(safe-area-inset-bottom,0px)}
 a{color:inherit}
-img{max-width:100%}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,4vw,40px)}
-h1,h2,h3{text-wrap:balance;margin:0}
-.label{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
+img{display:block;max-width:100%}
+h1,h2,h3,p,ul,ol{margin:0}
+ul,ol{padding:0;list-style:none}
+:focus-visible{outline:3px solid #f0a38f;outline-offset:3px}
+.pad{padding-inline:max(clamp(20px,5vw,72px),calc((100% - 1296px)/2))}
+.sec{padding-top:clamp(64px,8vw,120px);display:flex;flex-direction:column;gap:clamp(28px,3vw,44px);scroll-margin-top:0}
+h1,h2{font-family:var(--display);font-weight:400;text-transform:uppercase;text-wrap:balance}
+h2{font-size:clamp(36px,4.4vw,64px);line-height:1.05}
+h3{font-size:18px;font-weight:700}
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+.body{color:var(--soft);max-width:520px}
+.small{font-size:15px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:1px solid var(--edge);border-radius:3px;background:none;color:var(--ink);font:600 16px var(--body);text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{border-color:var(--ink)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.btn.red:hover{background:#b02c1a;border-color:#b02c1a}
+.btn:disabled{opacity:.6;cursor:wait}
+.link{display:inline-flex;align-items:center;min-height:44px;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.link:hover{text-decoration-color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(28px,5vw,80px);align-items:center}
+.stack{display:flex;flex-direction:column;align-items:flex-start;gap:20px;min-width:0}
+.sq{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.t{font-size:18px;font-weight:700;line-height:1.3}
+.m{font-size:15px;line-height:1.5;color:var(--mute)}
 
-/* ---------- top bar ---------- */
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--paper);border-bottom:3px solid var(--ink)}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:14px;flex-wrap:wrap}
-.logo{font-family:var(--display);font-size:1.5rem;color:var(--flame);text-decoration:none;line-height:1}
-.menu{display:flex;align-items:center;gap:clamp(12px,2.2vw,26px);list-style:none;margin:0;padding:0;flex-wrap:wrap}
-.menu a,.menu summary{font-family:var(--mono);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer}
-.menu a:hover,.menu summary:hover{color:var(--flame)}
-.menu details{position:relative}
-.menu summary{list-style:none}
-.menu summary::-webkit-details-marker{display:none}
-.menu summary::after{content:" +"}
-.menu details[open] summary::after{content:" –"}
-.drop{position:absolute;right:0;top:calc(100% + 14px);background:var(--paper);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:10px 0;min-width:190px;display:grid;z-index:2}
-.drop a{padding:8px 16px}
-.menu .cta{background:var(--flame);color:var(--cream);padding:8px 14px;border:2px solid var(--ink)}
-.menu .cta:hover{color:var(--cream);background:var(--oxblood)}
+/* hero */
+.hero{position:relative;overflow:hidden;height:clamp(760px,62vw,920px)}
+.shot{position:absolute;inset:0 0 0 auto;width:max(60%,min(100%,640px))}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 34%}
+.shot::before,.shot::after{content:"";position:absolute;bottom:0;z-index:1}
+.shot::before{left:-2px;top:0;width:clamp(0px,calc(100vw - 720px),420px);background:linear-gradient(90deg,var(--bg) 3%,rgba(13,10,9,0))}
+.shot::after{left:0;right:0;height:62%;background:linear-gradient(0deg,var(--bg) 6%,rgba(13,10,9,.78) 45%,rgba(13,10,9,0))}
+.nav{position:absolute;inset:0 0 auto;z-index:3;height:calc(84px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(13,10,9,.75),rgba(13,10,9,0))}
+.logo{font-family:var(--display);font-size:24px;line-height:1.2;text-transform:uppercase;text-decoration:none}
+.menu-btn{min-height:44px;min-width:44px;padding:0;background:none;border:0;color:var(--ink);font:700 16px var(--body);text-align:right;cursor:pointer}
+.menu{position:fixed;inset:0;z-index:20;overflow:auto;background:var(--bg);padding-bottom:40px}
+.menu .nav{position:static;background:none}
+.menu ul{padding-top:20px}
+.menu li a{display:block;padding:10px 0;font:400 clamp(34px,5vw,60px)/1.1 var(--display);text-transform:uppercase;text-decoration:none}
+.menu li a:hover{color:#ec7a66}
+.hero-text{position:absolute;inset:auto 0 0;z-index:2;padding-bottom:clamp(28px,4vw,64px);display:flex;flex-direction:column;gap:22px}
+.hero h1{font-size:clamp(68px,11vw,164px);line-height:.98}
+.when{font-size:clamp(17px,1.5vw,21px);line-height:1.5;font-weight:600}
+.price{font-size:15px;color:#d3c7bc}
 
-/* ---------- hero ---------- */
-.hero{border-bottom:3px solid var(--ink);position:relative;overflow:hidden;background:var(--ray-b)}
-.hero::before{content:"";position:absolute;left:30%;top:50%;width:250vmax;height:250vmax;transform:translate(-50%,-50%);
-  background:repeating-conic-gradient(var(--ray-a) 0deg 6deg,var(--ray-b) 6deg 12deg);animation:spin 240s linear infinite}
-@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.hero::before{animation:none}}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(40px,7vw,88px)}
-@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}}
-.hero-text{display:grid;gap:clamp(12px,2vw,22px);justify-items:start}
-.kicker{background:var(--ink);color:var(--paper);padding:5px 12px}
-.hero h1{font-family:var(--display);font-weight:400;color:var(--flame);font-size:clamp(2.8rem,8vw,6.6rem);line-height:.92;text-shadow:.045em .045em 0 var(--ink);transform:rotate(-2deg)}
-.hero h1 small{display:block;font-size:.4em;color:var(--gold);margin-bottom:.25em;text-shadow:.035em .035em 0 var(--ink);letter-spacing:.01em}
-.hero p{margin:0;max-width:40ch;font-weight:700;font-size:1.1rem;background:var(--paper);border:3px solid var(--ink);padding:10px 14px}
-.hero-art{position:relative;aspect-ratio:1/1;width:100%;max-width:520px;justify-self:center;border:4px solid var(--ink);box-shadow:12px 12px 0 var(--ink);transform:rotate(2.5deg);overflow:hidden;background:var(--paper-2)}
-.hero-art img{width:100%;height:100%;object-fit:cover;display:block}
-.listen{display:inline-block;font-weight:800;text-decoration:none;letter-spacing:.06em;text-transform:uppercase;font-size:.95rem;
-  padding:14px 28px;background:var(--flame);color:var(--cream);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
-.listen:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
-.btn-row{display:flex;gap:12px;flex-wrap:wrap}
-.listen.ghost{background:var(--paper);color:var(--ink)}
+/* release */
+.release h2{font-size:clamp(44px,6vw,88px);line-height:1}
+.quiz{width:100%;border-top:1px solid var(--line);margin-top:14px;padding-top:24px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.quiz h3{font-size:22px}
 
-/* ---------- section shell ---------- */
-.sec{padding-block:clamp(48px,7vw,88px);border-bottom:3px solid var(--ink)}
-.sec{scroll-margin-top:72px}
-.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap}
-.sec-head h2{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1;color:var(--flame)}
-.viewall{font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:2px}
-.viewall:hover{color:var(--flame)}
-.sub-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:56px 0 20px;border-top:2px solid var(--ink);padding-top:16px;flex-wrap:wrap}
-.sub-head.first{margin-top:0}
-.grid.trio{grid-template-columns:repeat(3,minmax(0,1fr));max-width:calc(75% + clamp(4px,.6vw,7px))}
-@media (max-width:980px){.grid.trio{max-width:none}}
-@media (max-width:700px){.grid.trio{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.grid.duo{grid-template-columns:repeat(2,minmax(0,1fr));max-width:calc(50% + clamp(8px,1.2vw,14px))}
-@media (max-width:980px){.grid.duo{max-width:calc(66.6% + 10px)}}
-@media (max-width:700px){.grid.duo{max-width:none}}
-.sub-head h3{font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,4vw,2.2rem);color:var(--flame)}
+/* music, videos, merch */
+.covers,.hoods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.4vw,32px)}
+.hoods{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cov,.vid,.hood{display:flex;flex-direction:column;gap:6px;text-decoration:none;min-width:0}
+.cov img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;margin-bottom:10px}
+.cov .t{font-size:clamp(15px,1.3vw,18px)}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px clamp(32px,5vw,80px)}
+.lists h3{margin-bottom:14px}
+.row{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:15px 0;border-top:1px solid var(--line);text-decoration:none}
+.row .t{font-size:17px;font-weight:600}
+.row .m{flex-shrink:0}
+.cov:hover .t,.row:hover .t,.vid:hover .t,.hood:hover .t{text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(24px,2.4vw,32px)}
+.thumb{position:relative;display:block;margin-bottom:10px}
+.thumb img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.play{position:absolute;left:50%;top:50%;width:64px;height:64px;transform:translate(-50%,-50%);border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.play::after{content:"";margin-left:5px;border-left:18px solid var(--bg);border-block:11px solid transparent}
+.ph{display:block;background:#d6ccc2;margin-bottom:10px}
+.ph img{width:100%;height:auto;mix-blend-mode:multiply}
+.hood .t{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:clamp(16px,1.3vw,18px)}
 
-/* ---------- music grid ---------- */
-.grid{display:grid;gap:clamp(16px,2.4vw,28px);grid-template-columns:repeat(4,minmax(0,1fr))}
-@media (max-width:980px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.rel{display:grid;gap:8px;align-content:start;min-width:0;text-decoration:none}
-.cover{aspect-ratio:1/1;max-width:100%;border:3px solid var(--ink);position:relative;overflow:hidden;background:var(--paper-2);transition:transform .15s, box-shadow .15s}
-.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.rel:hover .cover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
-.rel h3{font-weight:800;font-size:1rem;line-height:1.25;margin-top:4px}
-.rel .meta{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft)}
-.rel .go{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--flame);font-weight:600}
-
-/* ---------- videos ---------- */
-.vgrid{display:grid;gap:clamp(16px,2.4vw,28px);grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:860px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.vgrid{grid-template-columns:1fr}}
-.vid{display:grid;gap:8px;text-decoration:none;min-width:0}
-.thumb{aspect-ratio:16/9;max-width:100%;border:3px solid var(--ink);position:relative;display:grid;place-items:center;overflow:hidden;background:var(--paper-2);transition:transform .15s, box-shadow .15s}
-.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.vid:hover .thumb{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
-.play{position:relative;width:54px;height:54px;border-radius:50%;background:var(--cream);border:3px solid var(--oxblood);display:grid;place-items:center;transition:transform .15s}
-.play::after{content:"";border-left:15px solid var(--oxblood);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:5px}
-.vid:hover .play{transform:scale(1.08)}
-.vid h3{font-weight:800;font-size:1rem;line-height:1.25}
-.vid .meta{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft)}
-
-/* ---------- shows ---------- */
-.show-list{list-style:none;margin:0;padding:0;border-top:3px solid var(--ink)}
-.show{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:clamp(14px,3vw,32px);align-items:center;padding-block:20px;border-bottom:3px solid var(--ink)}
-.show-date{display:grid;justify-items:center;width:84px;padding:8px 0;background:var(--flame);color:var(--cream);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);line-height:1}
-.show-date .m,.show-date .w{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
-.show-date .d{font-family:var(--display);font-size:2.4rem;margin:2px 0}
-.show-info h3{font-weight:800;font-size:clamp(1.15rem,2.6vw,1.5rem)}
-.show-info .meta{font-family:var(--mono);font-size:.8rem;color:var(--ink-soft);margin-top:4px}
-.show-tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;background:var(--gold);color:var(--oxblood);padding:4px 10px}
-.show-btn{padding:12px 24px}
-
-/* shows: calendar */
-.show-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.cal{position:relative}
-.cal summary{list-style:none;cursor:pointer;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem;padding:12px 16px;border:3px solid var(--ink);background:transparent;color:var(--ink)}
-.cal summary::-webkit-details-marker{display:none}
-.cal summary:hover{background:var(--ink);color:var(--paper)}
-.cal-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:3;display:grid;min-width:190px;background:var(--paper);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:6px 0}
-.cal-menu a{padding:10px 16px;text-decoration:none;font-weight:700}
-.cal-menu a:hover{background:var(--paper-2);color:var(--flame)}
-@media (max-width:620px){.show-actions{grid-column:1/-1}.show-actions .show-btn{flex:1;text-align:center}.cal-menu{left:0;right:auto}}
-
-.shows-empty{display:grid;gap:8px;justify-items:start;border:3px dashed var(--ink);padding:22px}
-.shows-empty[hidden]{display:none}
-.show-feature{display:grid;gap:8px;justify-items:start;border:3px solid var(--ink);background:var(--paper-2);box-shadow:6px 6px 0 var(--flame);padding:22px;margin-bottom:22px}
-.show-feature b{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,3.4vw,2rem);color:var(--flame);line-height:1.1}
-.show-feature .listen{margin-top:6px}
-.show-feature .show-tag{grid-column:auto}
-
-.shows-empty b{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,3.4vw,2rem);color:var(--flame);line-height:1.1}
-.shows-empty .listen{margin-top:6px}
-.merch-lede{max-width:62ch;margin:0 0 24px;color:var(--ink-soft)}
-.merch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
-@media (max-width:640px){.merch-grid{grid-template-columns:1fr}}
-.merch-card{display:grid;gap:10px;border:3px solid var(--ink);background:var(--paper-2);box-shadow:6px 6px 0 var(--flame);padding:16px}
-.merch-card .ph{display:block;background:#fff;border:2px solid var(--ink);aspect-ratio:1/1;overflow:hidden}
-.merch-card .ph img{display:block;width:100%;height:100%;object-fit:contain}
-.merch-card h3{margin:4px 0 0;font-family:var(--display);font-weight:400;font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.1}
-.merch-card .meta{font-family:var(--mono);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
-.merch-card .price{font-weight:800;font-size:1.15rem}
-.merch-card .listen{justify-self:start}
-.merch-note{margin:22px 0 0;font-size:.9rem;color:var(--ink-soft)}
-.show-note{margin:22px 0 0;color:var(--ink-soft)}
-.show-note .sel{font-family:var(--mono);color:var(--ink);user-select:all;overflow-wrap:anywhere}
-@media (max-width:620px){.show{grid-template-columns:auto minmax(0,1fr)}.show-tag{justify-self:start;grid-column:2}}
-
-/* ---------- listener map ---------- */
-.map-lede{max-width:52ch;margin:0 0 24px;font-size:1.05rem}
-.map-stats{display:flex;gap:clamp(20px,4vw,48px);flex-wrap:wrap;margin-bottom:24px}
-.map-stats div{display:grid}
-.map-stats b{font-family:var(--display);font-weight:400;font-size:clamp(2rem,5vw,3rem);line-height:1;color:var(--flame);font-variant-numeric:tabular-nums}
-.map-stats span{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
-.map-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,300px);gap:28px;align-items:start}
-@media (max-width:900px){.map-layout{grid-template-columns:1fr}}
-.map-frame{border:3px solid var(--ink);background:var(--paper);position:relative;min-width:0}
+/* listener map */
+.map-frame{position:relative;min-width:0}
 .map-frame svg{display:block;width:100%;height:auto}
-.map-frame .land{fill:var(--land);stroke:var(--border-land);stroke-width:.6}
-.map-frame .dot{fill:var(--flame);fill-opacity:.78;stroke:var(--ink);stroke-width:1.2;cursor:pointer;transition:fill-opacity .15s}
-.map-frame .dot:hover,.map-frame .dot.on{fill:var(--gold);fill-opacity:1}
-.map-frame .pulse{fill:none;stroke:var(--flame);stroke-width:2;opacity:0}
-.map-frame .dot.on + .pulse{animation:ping 1.4s ease-out infinite}
-@keyframes ping{0%{opacity:.9;r:var(--r0)}100%{opacity:0;r:calc(var(--r0) * 3)}}
-@media (prefers-reduced-motion:reduce){.map-frame .dot.on + .pulse{animation:none}}
-.map-tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--paper);font:700 .82rem var(--body);padding:6px 10px;white-space:nowrap;transform:translate(-50%,calc(-100% - 12px))}
-.map-note{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:.8rem;color:var(--ink-soft);text-align:center;padding:16px}
-.map-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;border-top:3px solid var(--ink);font-family:var(--mono);font-size:.7rem;color:var(--ink-soft)}
-.city-panel{display:grid;gap:14px;min-width:0}
-.city-panel label{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
-.city-panel input{font:600 1rem var(--body);padding:12px 14px;border:3px solid var(--ink);background:var(--paper);color:var(--ink);width:100%}
-.find-msg{font-weight:700;min-height:1.4em;margin:0}
-.city-list{list-style:none;margin:0;padding:0;counter-reset:c;max-height:420px;overflow:auto;border-top:2px solid var(--ink)}
-.city-list li{counter-increment:c;display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:4px 8px;padding:9px 4px;border-bottom:1px solid var(--line);cursor:pointer}
-.city-list li::before{content:counter(c);font-family:var(--mono);font-size:.78rem;color:var(--flame);font-weight:600;grid-row:span 2;padding-top:2px}
-.city-list li:hover,.city-list li.on{background:var(--paper-2)}
-.city-list .n{font-weight:800;line-height:1.2}
-.city-list .c{font-family:var(--mono);font-size:.7rem;color:var(--ink-soft)}
-.city-list .bar-r{grid-column:2;height:5px;background:var(--line)}
-.city-list .bar-r i{display:block;height:100%;background:var(--flame)}
-.view-toggle{display:inline-flex;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);margin-bottom:24px}
-.view-toggle button{font:600 .78rem var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:10px 18px;border:0;background:var(--paper);color:var(--ink);cursor:pointer}
-.view-toggle button+button{border-left:3px solid var(--ink)}
-.view-toggle button:hover{color:var(--flame)}
-.view-toggle button[aria-pressed="true"]{background:var(--flame);color:var(--cream)}
+.land{fill:var(--land);stroke:var(--bg);stroke-width:.6}
+.dot{fill:var(--dot);fill-opacity:.9;cursor:pointer}
+.dot:hover,.dot.on{fill:var(--ink)}
+.dot:focus{outline:none}
+.dot:focus-visible{stroke:#f0a38f;stroke-width:3}
+.pulse{fill:none;stroke:var(--ink);stroke-width:2;opacity:0}
+.dot.on + .pulse{animation:ping 1.4s ease-out infinite}
+@keyframes ping{0%{opacity:.9;r:var(--r0)}100%{opacity:0;r:calc(var(--r0)*3)}}
+@media (prefers-reduced-motion:reduce){.dot.on + .pulse{animation:none}}
+.map-tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;font-weight:700;padding:4px 10px;border-radius:3px;white-space:nowrap;transform:translate(-50%,calc(-100% - 10px))}
+.map-note{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;font-size:15px;color:var(--mute)}
+.finder{width:100%;max-width:420px}
+.find-msg{font-weight:600;margin-top:8px;min-height:1.6em}
+.view-toggle{display:flex;gap:24px}
+.view-toggle button{min-height:44px;padding:0;background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);font:600 16px var(--body);cursor:pointer}
+.view-toggle button[aria-pressed="true"]{color:var(--ink);border-color:var(--red)}
+.all-cities{width:100%;max-width:420px}
+.all-cities summary{min-height:44px;display:inline-flex;align-items:center;cursor:pointer;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--red);text-decoration-thickness:2px;list-style:none}
+.all-cities summary::-webkit-details-marker{display:none}
+.city-list{counter-reset:c;max-height:340px;overflow:auto;margin-top:8px}
+.city-list li{counter-increment:c;display:grid;grid-template-columns:2rem minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:9px 8px 9px 0;border-top:1px solid var(--line);cursor:pointer;font-size:15px}
+.city-list li::before{content:counter(c);color:var(--mute)}
+.city-list li.on,.city-list li:hover{background:#1a1411}
+.city-list .n{font-weight:600}
+.city-list .c{color:var(--mute);text-align:right}
+.city-list .bar-r{display:none}
 
-/* ---------- game ---------- */
-.problem{background:var(--ink);color:var(--paper);border-bottom-color:var(--flame)}
-.problem .sec-head h2{color:var(--gold)}
-.problem .label{color:var(--paper);opacity:.75}
-.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:40px;align-items:start}
-@media (max-width:820px){.game{grid-template-columns:1fr}}
-.card{border:3px solid var(--paper);padding:28px;min-height:250px;display:flex;flex-direction:column;gap:20px}
-.card .count{font-family:var(--mono);font-size:.8rem;letter-spacing:.12em;color:var(--gold)}
-.card .scenario{font-size:clamp(1.25rem,2.8vw,1.6rem);font-weight:700;line-height:1.35;margin:0}
-.choices{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;align-items:center}
-.choices button{font:800 1rem var(--body);padding:12px 18px;border:3px solid var(--paper);background:transparent;color:var(--paper);cursor:pointer}
-.choices button:hover{background:var(--paper);color:var(--ink)}
-.choices button.me{background:var(--flame);border-color:var(--flame);color:var(--cream)}
-.choices button.me:hover{background:var(--gold);border-color:var(--gold);color:var(--oxblood)}
-.choices .listen{box-shadow:none;border-color:var(--paper)}
-.verdict{font-family:var(--display);font-weight:400;font-size:clamp(2rem,5vw,3rem);color:var(--gold);line-height:1.05;margin:0}
-.classified{border:3px dashed var(--gold);padding:24px;display:grid;gap:12px}
-.classified .hl{font-family:var(--display);font-size:clamp(1.4rem,3.4vw,2rem);color:var(--flame);line-height:1.1}
-.classified p{margin:0}
-.phone{font-family:var(--mono);font-size:1.05rem;font-weight:600;color:var(--gold);user-select:all}
-.tally{display:flex;gap:4px}
-.tally i{flex:1;height:8px;background:color-mix(in srgb,var(--paper) 25%,transparent)}
-.tally i.me{background:var(--flame)} .tally i.them{background:var(--paper)} .tally i.both{background:var(--gold)}
-
-/* game: always-dark panel (same in light and dark mode) so text stays readable */
-.problem{--ink:#22060a;--paper:#fbe9d8;--paper-2:#f6d9bf;--ink-soft:#d9b8a3;--gold:#eeb240;--flame:#d9501f;--cream:#fff8ef;--oxblood:#22060a;--line:#fbe9d826;color-scheme:dark}
-
-
-/* verdict: song player, share, email suggestion */
-.g-player{display:grid;gap:8px}
-.g-player .label{color:var(--gold);opacity:1}
-.g-player iframe{display:block;width:100%;height:152px;border:0;border-radius:12px;background:#000}
-.share-them{background:var(--gold)!important;border-color:var(--gold)!important;color:var(--oxblood)!important}
-.share-them:hover{background:var(--paper)!important;border-color:var(--paper)!important}
-.share-msg{margin:0;font-weight:700;color:var(--gold);min-height:1.2em}
-button.sug{font:inherit;font-weight:800;color:inherit;background:none;border:0;border-bottom:2px solid currentColor;padding:0;cursor:pointer}
-/* game cover */
-.card.is-cover{position:relative;overflow:hidden;min-height:380px;justify-content:center;border-color:var(--gold)}
-.cover-rays{position:absolute;inset:-60%;z-index:0;pointer-events:none;
-  background:repeating-conic-gradient(from 0deg at 50% 50%,color-mix(in srgb,var(--flame) 22%,transparent) 0deg 7deg,transparent 7deg 14deg);
-  -webkit-mask:radial-gradient(circle at 50% 50%,#000 0 22%,transparent 62%);mask:radial-gradient(circle at 50% 50%,#000 0 22%,transparent 62%);
-  animation:spin 160s linear infinite}
-.gcover{position:relative;z-index:1;display:grid;gap:16px;justify-items:center;text-align:center;padding-block:8px}
-.cover-stamp{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border:2px solid var(--gold);padding:5px 10px;transform:rotate(-3deg)}
-.cover-title{font-family:var(--display);font-weight:400;margin:0;line-height:.95;font-size:clamp(2.6rem,9vw,4.4rem);color:var(--paper);text-shadow:.05em .05em 0 var(--flame);transform:rotate(-2deg)}
-.cover-title em{font-style:normal;color:var(--gold)}
-.cover-sub{margin:0;max-width:30ch;font-size:1.05rem;line-height:1.5}
-.cover-start{font:800 1.05rem var(--body);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;
-  padding:16px 34px;background:var(--flame);color:var(--cream);border:3px solid var(--paper);box-shadow:6px 6px 0 var(--gold);transition:transform .12s,box-shadow .12s}
-.cover-start:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--gold)}
-.cover-start:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--gold)}
-.cover-meta{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
-@media (prefers-reduced-motion:reduce){.cover-rays{animation:none}}
-
-/* ---------- follow ---------- */
-.follow{background:var(--paper-2)}
-.follow .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
-@media (max-width:820px){.follow .wrap{grid-template-columns:1fr}}
-.follow h2{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1;color:var(--flame)}
-.follow p{max-width:46ch;margin:14px 0 0}
-.signup{margin-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border:3px solid var(--ink);background:var(--paper);padding:18px 20px;box-shadow:6px 6px 0 var(--ink)}
-.signup div{display:grid;gap:2px;min-width:0}
-.signup b{font-family:var(--display);font-weight:400;font-size:1.5rem;color:var(--flame);line-height:1.1}
-.signup span{font-size:.95rem;color:var(--ink-soft)}
-.signup .listen{box-shadow:none}
-.socials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media (max-width:420px){.socials{grid-template-columns:1fr}}
-.socials a{display:flex;justify-content:space-between;align-items:center;gap:10px;text-decoration:none;border:3px solid var(--ink);background:var(--paper);padding:15px 18px;font-weight:800;transition:transform .12s, box-shadow .12s;min-width:0}
-.socials a span{font-family:var(--mono);font-weight:400;font-size:.76rem;color:var(--ink-soft);overflow-wrap:anywhere;text-align:right}
-.socials a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
-.socials a.store{background:var(--flame);color:var(--cream)}
-.socials a.store span{color:var(--cream)}
-
-/* ---------- footer ---------- */
-footer{background:var(--flame);color:var(--cream);padding-block:48px 28px}
-footer .wrap{display:grid;gap:32px}
-.foot-top{display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:32px}
-@media (max-width:760px){.foot-top{grid-template-columns:1fr}}
-.foot-logo{font-family:var(--display);font-size:clamp(2.4rem,7vw,4rem);line-height:.95;color:var(--cream);text-shadow:.04em .04em 0 var(--oxblood)}
-footer h4{margin:0 0 10px;font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;opacity:.85}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-footer a{text-decoration:none;font-weight:700}
-footer a:hover{text-decoration:underline}
-.email{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.email code{font-family:var(--mono);font-size:.85rem;user-select:all;overflow-wrap:anywhere}
-.email button{font:700 .75rem var(--body);background:var(--oxblood);color:var(--cream);border:0;padding:5px 10px;cursor:pointer}
-.foot-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:2px solid var(--oxblood);padding-top:18px;font-family:var(--mono);font-size:.75rem}
-
-
-/* ---------- game unlock ---------- */
-.unlock-form{display:grid;gap:14px;border:3px dashed var(--gold);padding:20px}
-.unlock-head{display:grid;gap:4px}
-.unlock-head b{font-family:var(--display);font-weight:400;font-size:1.6rem;color:var(--gold);line-height:1.1}
-.unlock-head span{opacity:.9}
-.unlock-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:560px){.unlock-fields{grid-template-columns:1fr}}
-.unlock-fields label{display:grid;gap:6px;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
-.unlock-fields input{font:600 1rem var(--body);padding:12px 14px;border:3px solid var(--paper);background:transparent;color:var(--paper);text-transform:none;letter-spacing:0;min-width:0}
-.unlock-fields input::placeholder{color:var(--paper);opacity:.5}
-.unlock-form .listen{justify-self:start;box-shadow:none;border-color:var(--paper);cursor:pointer;font-family:var(--body)}
-.unlock-form .listen:disabled{opacity:.6;cursor:wait}
-.unlock-fine{margin:0;font-size:.8rem;opacity:.75}
-.unlock-err{margin:0;font-weight:700;color:var(--gold);min-height:1.2em}
-.unlock-fields .ul-wide{grid-column:1/-1}
-.unlock-fields label i{font-style:normal;opacity:.6;letter-spacing:.08em}
-.unlock-sms{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;font-size:.8rem;line-height:1.4;opacity:.9;cursor:pointer}
-.unlock-sms[hidden]{display:none}
-.unlock-sms input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--gold);cursor:pointer}
-.listen.ghost-dark{background:transparent;color:var(--paper);border-color:var(--paper);box-shadow:none}
-.score-row{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.score-big{display:flex;align-items:baseline;gap:4px;line-height:1}
-.score-big b{font-family:var(--display);font-weight:400;font-size:5rem;color:var(--gold)}
-.score-big span{font-weight:800;opacity:.8}
-.score-tier{display:inline-block;background:var(--gold);color:var(--oxblood);font-weight:800;padding:6px 12px}
-.score-card{max-width:280px}
-.score-card img{display:block;width:100%;height:auto;border:3px solid var(--paper)}
-.bd-title{margin:8px 0 0;font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600}
-.breakdown{list-style:none;margin:0;padding:0;counter-reset:b;display:grid;gap:0}
-.breakdown li{counter-increment:b;display:grid;gap:4px;padding:14px 0 14px 40px;border-top:1px solid color-mix(in srgb,var(--paper) 25%,transparent);position:relative}
-.breakdown li::before{content:counter(b);position:absolute;left:0;top:14px;font-family:var(--display);font-size:1.5rem;color:var(--gold)}
-.bd-q{font-weight:700}
-.bd-a{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase}
-.bd-me{color:var(--flame)} .bd-both{color:var(--gold)} .bd-them{opacity:.85}
-.bd-t{opacity:.92}
-
-
-/* ---------- inline email signup ---------- */
-.signup{flex-wrap:wrap}
-.nl-form{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 360px;min-width:0}
-.nl-form input:not([type=checkbox]){flex:1 1 160px;min-width:0;font:600 1rem var(--body);padding:12px 14px;border:3px solid var(--ink);background:var(--paper);color:var(--ink)}
-.nl-form .listen{cursor:pointer;font-family:var(--body);padding:12px 18px}
-.nl-form .listen:disabled{opacity:.6;cursor:wait}
-.nl-msg{flex-basis:100%;margin:0;font-weight:700;min-height:1.2em;color:var(--flame)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.nl-form .nl-sms{flex-basis:100%;color:var(--ink-soft)}
-.nl-form .nl-sms[hidden]{display:none}
-@media (max-width:460px){.nl-form{flex-direction:column}.nl-form input:not([type=checkbox]){flex:none}}
-
-
-/* ---------- about ---------- */
-.about-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,56px);align-items:start}
-@media (max-width:820px){.about-grid{grid-template-columns:1fr}}
-.about-photo{border:4px solid var(--ink);box-shadow:10px 10px 0 var(--ink);transform:rotate(-1.5deg);overflow:hidden;aspect-ratio:4/5;max-width:440px;background:var(--paper-2)}
-.about-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block}
-.about-text{display:grid;gap:14px;max-width:62ch}
-.about-text p{margin:0;line-height:1.65}
-.about-lede{font-family:var(--display);font-size:clamp(1.5rem,3.4vw,2.2rem);line-height:1.15;color:var(--flame)}
-.about-text .btn-row{margin-top:8px}
-@media (max-width:760px){.about-photo{max-width:300px;box-shadow:7px 7px 0 var(--ink)}}
-
-/* ---------- mobile ---------- */
-.menu .soc-row{display:flex;gap:6px}
-.menu .soc{display:inline-grid;place-items:center;width:30px;height:30px;border:2px solid var(--ink);font-size:.68rem;letter-spacing:.04em;padding:0}
-.menu .soc:hover{background:var(--ink);color:var(--paper)}
-.intro{border-bottom:3px solid var(--ink);background:var(--paper-2)}
-.intro .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(14px,3vw,36px);padding-block:clamp(20px,3vw,30px)}
-.intro-lede{margin:0;font-family:var(--display);font-size:clamp(1.2rem,2.4vw,1.6rem);line-height:1.15;color:var(--flame);max-width:18ch}
-.intro-text{margin:0;line-height:1.6;max-width:62ch}
-.intro-links{display:flex;gap:14px;font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
-.intro-links a{text-decoration:none;border-bottom:2px solid var(--flame);padding-bottom:2px}
-.intro-links a:hover{color:var(--flame)}
-@media (max-width:820px){.intro .wrap{grid-template-columns:1fr;gap:10px}.intro-lede{max-width:none}}
-@media (max-width:760px){.menu .soc-row{padding:14px 4px 0;gap:10px}.menu .soc{width:40px;height:40px;font-size:.78rem;border-bottom:2px solid var(--ink)}}
-.menu .soc .ico{display:block;width:16px;height:16px;background:currentColor;-webkit-mask:var(--i) center/contain no-repeat;mask:var(--i) center/contain no-repeat}
-.ico-instagram{--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/instagram.svg)}
-.ico-tiktok{--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/tiktok.svg)}
-.ico-youtube{--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/youtube.svg)}
-.ico-spotify{--i:url(https://cdn.jsdelivr.net/npm/simple-icons@13/icons/spotify.svg)}
-@media (max-width:760px){.menu .soc .ico{width:20px;height:20px}}
-/* bigger header */
-.bar .wrap{padding-block:22px;gap:28px}
-.logo{font-size:2.1rem}
-.menu{gap:clamp(14px,2.4vw,30px)}
-.menu a,.menu summary{font-size:.9rem}
-.menu .cta{padding:11px 18px}
-.menu .soc{width:38px;height:38px}
-.menu .soc .ico{width:20px;height:20px}
-@media (max-width:1180px){.bar .wrap{gap:16px}.menu{gap:14px}.menu a,.menu summary{font-size:.74rem;letter-spacing:.1em}.logo{font-size:1.6rem}.menu .cta{padding:9px 12px}.menu .soc-row{gap:5px}.menu .soc{width:32px;height:32px}.menu .soc .ico{width:16px;height:16px}}
-.menu-btn,.bar-cta{display:none}
-@media (max-width:760px){
-  .bar .wrap{flex-wrap:nowrap;padding-block:10px;gap:12px;position:relative}
-  .logo{font-size:1.3rem;margin-right:auto}
-  .bar-cta{display:inline-block;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;background:var(--flame);color:var(--cream);padding:9px 12px;border:2px solid var(--ink)}
-  .menu-btn{display:inline-grid;place-items:center;gap:4px;width:44px;height:40px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);cursor:pointer;padding:0}
-  .menu-btn span{display:block;width:20px;height:2px;background:currentColor;transition:transform .2s, opacity .2s}
-  .bar.open .menu-btn span:nth-child(1){transform:translateY(6px) rotate(45deg)}
-  .bar.open .menu-btn span:nth-child(2){opacity:0}
-  .bar.open .menu-btn span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-  .bar nav{position:absolute;left:0;right:0;top:100%}
-  .menu{display:none;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:8px 16px 16px;max-height:calc(100vh - 70px);overflow:auto;box-shadow:0 12px 0 rgba(0,0,0,.08)}
-  .bar.open .menu{display:flex}
-  .menu > li > a,.menu summary{display:block;font-size:.95rem;padding:14px 4px;border-bottom:1px solid var(--line)}
-  .menu .cta{display:none}
-  .drop{position:static;box-shadow:none;border:0;padding:0 0 8px 12px;min-width:0}
-  .drop a{padding:10px 4px;font-size:.85rem}
-
-  .sec{padding-block:40px}
-  .sec-head{margin-bottom:18px}
-  .sub-head{margin:36px 0 14px}
-  .sub-head.first{margin-top:0}
-
-  /* swipeable rows */
-  .grid:not(.duo),.vgrid{display:grid;grid-auto-flow:column;grid-template-columns:none;max-width:none;
-    grid-auto-columns:68%;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
-    margin-inline:-16px;padding:0 16px 10px;scroll-padding-inline:16px;gap:14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .vgrid{grid-auto-columns:84%}
-  .grid:not(.duo)::-webkit-scrollbar,.vgrid::-webkit-scrollbar{display:none}
-  .grid:not(.duo) > *,.vgrid > *{scroll-snap-align:start}
-  .grid.duo{gap:14px}
-  .rel h3,.vid h3{font-size:.98rem}
-
-  .hero .wrap{padding-block:28px 40px;gap:24px}
-  .hero-art{max-width:300px;box-shadow:8px 8px 0 var(--ink)}
-  .hero p{font-size:1rem}
-  .btn-row{width:100%}
-  .btn-row .listen{flex:1 1 auto;text-align:center}
-  .map-stats{gap:20px}
-  .city-list{max-height:300px}
-  .card{padding:20px;min-height:0}
-  .choices button{flex:1 1 auto}
-  .classified{padding:18px}
-  .foot-top{gap:24px}
-}
-@media (max-width:760px){.bar .wrap{padding-block:14px}.logo{font-size:1.65rem}.menu a{font-size:.95rem}.menu-btn{width:48px;height:44px}.bar-cta{font-size:.8rem;padding:11px 14px}.menu .soc{width:44px;height:44px}.menu .soc .ico{width:22px;height:22px}}
-@media (min-width:761px){.bar .wrap{flex-wrap:nowrap}.logo{white-space:nowrap;flex:none}.menu{flex-wrap:nowrap;white-space:nowrap}}
-@media (min-width:761px) and (max-width:1000px){.bar .wrap{gap:12px;padding-block:16px}.logo{font-size:1.35rem}.menu{gap:10px}.menu a,.menu summary{font-size:.64rem;letter-spacing:.06em}.menu .cta{padding:7px 9px}.menu .soc-row{gap:4px}.menu .soc{width:28px;height:28px}.menu .soc .ico{width:14px;height:14px}}
+/* signup, footer */
+.follow{border-top:1px solid var(--line);margin-top:clamp(64px,8vw,120px);padding-top:clamp(48px,6vw,88px)}
+.follow .two{align-items:start}
+.field{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600}
+input:not([type=checkbox]){width:100%;height:54px;padding:0 16px;background:#1a1411;border:1px solid var(--edge);border-radius:3px;color:var(--ink);font:500 16px var(--body)}
+input::placeholder{color:#948679;opacity:1}
+.nl-form{display:flex;flex-direction:column;gap:18px}
+.nl-form .btn{align-self:flex-start}
+.nl-sms{display:grid;grid-template-columns:auto 1fr;gap:12px;font-size:14px;line-height:1.5;color:var(--soft);cursor:pointer}
+.nl-sms input{width:22px;height:22px;margin:0;accent-color:var(--red)}
+.nl-msg{font-weight:600;min-height:1.6em;margin-top:10px}
+button.sug{padding:0;background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+footer{padding-top:clamp(40px,6vw,80px);padding-bottom:40px;display:flex;flex-direction:column;gap:12px}
+footer nav{display:flex;flex-wrap:wrap;gap:0 28px}
+footer nav a{display:inline-flex;align-items:center;min-height:44px;font-size:16px;color:#d3c7bc;text-decoration:none}
+footer nav a:hover{color:var(--ink);text-decoration:underline}
+.mail{overflow-wrap:anywhere}
 </style>
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
 
-<header class="bar">
-  <div class="wrap">
+<header class="hero" id="top">
+  <div class="shot" id="shows"><img src="img/jay-activist-atlanta-rapper-press-photo-singing.jpg" alt="Jay Activist smiling into a microphone under a spotlight" width="1200" height="1800" fetchpriority="high"></div>
+  <div class="nav pad">
     <a class="logo" href="#top">Jay Activist</a>
-    <a class="bar-cta" href="#follow">Subscribe</a>
-    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
-    <nav aria-label="Main">
-      <ul class="menu" id="main-menu">
-        <li><a href="#shows">Shows</a></li>
-        <li><a href="#problem">Who's the problem?</a></li>
-        <li><a href="#music">Music</a></li>
-        <li><a href="#listeners">Listeners</a></li>
-        <li><a href="https://jay-activist-store.myshopify.com/collections/all?sort_by=price-descending" target="_blank" rel="noopener">Store</a></li>
-        <li><a class="cta" href="#follow">Subscribe</a></li>
-        <li class="soc-row" aria-label="Social">
-          <a class="soc" href="https://www.instagram.com/thejayactivist/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><i class="ico ico-instagram" aria-hidden="true"></i></a>
-          <a class="soc" href="https://www.tiktok.com/@jayactivist" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><i class="ico ico-tiktok" aria-hidden="true"></i></a>
-          <a class="soc" href="https://www.youtube.com/@JayActivist1" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><i class="ico ico-youtube" aria-hidden="true"></i></a>
-          <a class="soc" href="https://open.spotify.com/artist/6lEsbycrGkZFkJ1bvrCBGS" target="_blank" rel="noopener" aria-label="Spotify" title="Spotify"><i class="ico ico-spotify" aria-hidden="true"></i></a>
-        </li>
-      </ul>
-    </nav>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="main-menu">Menu</button>
+  </div>
+  <div class="hero-text pad">
+    <h1><span class="sr">Jay Activist Live: </span>King of<br>Hearts</h1>
+    <p class="when">Jay Activist live, Saturday, Feb 13, 8 PM<br>Peters Street Station, Atlanta</p>
+    <div class="btns">
+      <a class="btn red" href="https://posh.vip/e/jay-activist-live-king-of-hearts-valentines-day-concert" target="_blank" rel="noopener">Get tickets</a>
+      <a class="btn" href="/rsvp/">Show details</a>
+    </div>
+    <p class="price">Presale: pair $45, crew of four $80</p>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero" aria-label="Latest release">
-    <div class="wrap">
-      <div class="hero-text">
-        <span class="label kicker">New super single · Out now</span>
-        <h1><small>Jay Activist</small> Maybe I'm the Problem</h1>
-        <p>Three tracks, self-produced. Maybe I'm the Problem, Art of Seduction Interlude, Feel Alive.</p>
-        <div class="btn-row">
-          <a class="listen" href="https://ffm.to/youtheproblem" target="_blank" rel="noopener">Listen now</a>
-          <a class="listen ghost" href="#problem">Who's the problem?</a>
+<nav class="menu pad" id="main-menu" aria-label="Main" hidden>
+  <div class="nav">
+    <a class="logo" href="#top">Jay Activist</a>
+    <button class="menu-btn" id="menu-close" type="button">Close</button>
+  </div>
+  <ul>
+    <li><a href="/rsvp/">Shows</a></li>
+    <li><a href="#music">Music</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#merch">Merch</a></li>
+    <li><a href="/problem/">Who's the problem?</a></li>
+    <li><a href="#listeners">Listeners</a></li>
+    <li><a href="#booking">Book Jay</a></li>
+    <li><a href="/epk/">Press kit</a></li>
+  </ul>
+</nav>
+
+<main>
+  <section class="sec pad release" id="problem">
+    <div class="two">
+      <img class="sq" src="img/jay-activist-maybe-im-the-problem-cover-art.jpg" alt="Jay Activist – Maybe I'm the Problem cover art" width="560" height="560">
+      <div class="stack">
+        <h2>Maybe I'm the Problem</h2>
+        <p class="body">The new super single. Three tracks, self-produced: Maybe I'm the Problem, Art of Seduction Interlude, Feel Alive.</p>
+        <a class="btn" href="https://ffm.to/youtheproblem" target="_blank" rel="noopener">Listen now</a>
+        <div class="quiz">
+          <h3>Or are you the problem?</h3>
+          <p class="body">10 situationships. Answer honestly, get your verdict and your Problem Score.</p>
+          <a class="link" href="/problem/">Start the test</a>
         </div>
       </div>
-      <div class="hero-art"><img src="img/jay-activist-maybe-im-the-problem-cover-art.jpg" alt="Jay Activist – Maybe I'm the Problem cover art" width="560" height="560"></div>
-    </div>
-  </section>
-  <section class="intro" id="about" aria-label="About Jay Activist">
-    <div class="wrap">
-      <p class="intro-lede">Jay Activist didn’t wait for a moment, he built one.</p>
-      <p class="intro-text">Southside Atlanta artist moving between R&amp;B and rap, telling stories about love, ambition, situationships and growth. College stages turned into packed rooms, and every release is the next chapter.</p>
-      <div class="intro-links"><a href="/epk/">Full bio</a><a href="#booking">Book Jay</a></div>
-    </div>
-  </section>
-  <section class="sec shows" id="shows">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Shows</h2>
-        <a class="viewall" href="https://open.spotify.com/artist/6lEsbycrGkZFkJ1bvrCBGS/concerts" target="_blank" rel="noopener">All dates on Spotify</a>
-      </div>
-      <div class="show-feature">
-        <span class="show-tag">Presale live</span>
-        <b>Sat, Feb 13, 2027 · 8 PM · Peters Street Station, Atlanta</b>
-        <span>Jay Activist Live: King of Hearts, the Valentine's headline show. Presale pairs and crew packs are on Posh now.</span>
-        <a class="listen" href="https://posh.vip/e/jay-activist-live-king-of-hearts-valentines-day-concert" target="_blank" rel="noopener">Get tickets</a> <a class="listen ghost" href="/rsvp/">Show details</a>
-      </div>
-      <div class="shows-empty" id="shows-empty" hidden>
-        <b>New dates coming</b>
-        <span>Get notified first when Jay announces the next show.</span>
-        <a class="listen" href="#follow">Get notified</a>
-      </div>
-      <ul class="show-list" id="show-list">
-        <li class="show" data-date="2026-12-05">
-          <div class="show-date"><span class="m">Dec</span><span class="d">5</span><span class="w">Sat</span></div>
-          <div class="show-info">
-            <h3>The Masquerade · Underground Atlanta</h3>
-            <div class="meta">Atlanta, GA · Doors 9:00 PM · Go Grizz Foundation '90s Party, guest performance. '90s attire encouraged.</div>
-          </div>
-          <span class="show-tag">Benefit</span>
-          <div class="show-actions">
-            <a class="listen show-btn" href="https://www.eventbrite.com/e/donated-in-full-tickets-2002981457458" target="_blank" rel="noopener">Tickets</a>
-            <details class="cal"><summary>Add to calendar</summary>
-              <div class="cal-menu">
-                <a href="https://jayactivist.com/shows/go-grizz-90s-party.ics">iPhone / Apple</a>
-                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Go%20Grizz%20Foundation%20%2790s%20Party%20(Jay%20Activist%20guest%20performance)&amp;dates=20261206T020000Z/20261206T070000Z&amp;location=The%20Masquerade%20at%20Underground%20Atlanta%2C%2075%20Martin%20Luther%20King%20Jr%20Dr%20SW%2C%20Atlanta%2C%20GA%2030303&amp;details=Jay%20Activist%20guest%20performance%20at%20the%20Go%20Grizz%20Foundation%20%2790s%20party.%20Doors%209%20PM.%20Tickets%3A%20https%3A%2F%2Fwww.eventbrite.com%2Fe%2Fdonated-in-full-tickets-2002981457458" target="_blank" rel="noopener">Google Calendar</a>
-              </div>
-            </details>
-          </div>
-        </li>
-        <li class="show" data-date="2026-10-25">
-          <div class="show-date"><span class="m">Oct</span><span class="d">25</span><span class="w">Sun</span></div>
-          <div class="show-info">
-            <h3>The Wren's Nest</h3>
-            <div class="meta">Atlanta, GA · 3:00 PM</div>
-          </div>
-          <span class="show-tag">On sale</span>
-          <div class="show-actions">
-            <a class="listen show-btn" href="https://posh.vip/e/atl-creator-cookout" target="_blank" rel="noopener">Tickets</a>
-            <details class="cal"><summary>Add to calendar</summary>
-              <div class="cal-menu">
-                <a href="https://jayactivist.com/shows/atl-creator-cookout.ics">iPhone / Apple</a>
-                <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=ATL%20Creator%20Cookout%20(Jay%20Activist%20live)&amp;dates=20261025T190000Z/20261026T020000Z&amp;location=The%20Wren%27s%20Nest%2C%201050%20Ralph%20David%20Abernathy%20Blvd%20SW%2C%20Atlanta%2C%20GA%2030310&amp;details=Jay%20Activist%20performing%20at%20the%20ATL%20Creator%20Cookout.%20Tickets%3A%20https%3A%2F%2Fposh.vip%2Fe%2Fatl-creator-cookout" target="_blank" rel="noopener">Google Calendar</a>
-              </div>
-            </details>
-          </div>
-        </li>
-      </ul>
-      <p class="show-note">Want Jay Activist in your city? Booking: <span class="sel">jayactivistmanagement@gmail.com</span></p>
     </div>
   </section>
 
-  <section class="sec merch" id="merch">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Merch</h2>
-        <a class="viewall" href="https://jay-activist-store.myshopify.com/search?q=TDWDA+Hoodie&amp;type=product" target="_blank" rel="noopener">Shop the drop</a>
-      </div>
-      <span class="label kicker">TDWDA 001 · Out now</span>
-      <p class="merch-lede">Til Death We Do Art, Collection 001. The first TDWDA drop: heavyweight hoodies in black and sand, $50.</p>
-      <div class="merch-grid">
-        <article class="merch-card">
-          <a class="ph" href="https://jay-activist-store.myshopify.com/products/tdwda-hoodie-black" target="_blank" rel="noopener"><img src="img/jay-activist-tdwda-hoodie-black.jpg" alt="Black TDWDA hoodie with cream Til Death We Do Art script and a red rose" width="900" height="900" loading="lazy"></a>
-          <h3>TDWDA Hoodie · Black</h3>
-          <span class="meta">Heavyweight · S–4XL</span>
-          <span class="price">$50</span>
-          <a class="listen" href="https://jay-activist-store.myshopify.com/products/tdwda-hoodie-black" target="_blank" rel="noopener">Shop black</a>
-        </article>
-        <article class="merch-card">
-          <a class="ph" href="https://jay-activist-store.myshopify.com/products/tdwda-hoodie-sand" target="_blank" rel="noopener"><img src="img/jay-activist-tdwda-hoodie-sand.jpg" alt="Sand TDWDA hoodie with black Til Death We Do Art script and a red rose" width="900" height="900" loading="lazy"></a>
-          <h3>TDWDA Hoodie · Sand</h3>
-          <span class="meta">Heavyweight · XS–3XL</span>
-          <span class="price">$50</span>
-          <a class="listen" href="https://jay-activist-store.myshopify.com/products/tdwda-hoodie-sand" target="_blank" rel="noopener">Shop sand</a>
-        </article>
-      </div>
-      <p class="merch-note">Made to order. Ships in 7–10 business days.</p>
+  <section class="sec pad" id="music">
+    <div class="head"><h2>Music</h2><a class="link" href="https://open.spotify.com/artist/6lEsbycrGkZFkJ1bvrCBGS" target="_blank" rel="noopener">All on Spotify</a></div>
+    <div class="covers">
+      <a class="rel cov" href="https://onerpm.link/564025314005" target="_blank" rel="noopener"><img src="https://i.ffmcdn.com/v1/ffm-delivery-1/2IP3t7-wp7YQY0OBrDhTMAaSz2ei2rUZ/w_1108,h_1108,c_lfill,f_jpg/link/65412c3e26000020770bf60e/6af4c62f2d00002600915d06_ec6b939e364f616537b4907793239d8c.jpeg.img" alt="Jay Activist – 7PM in Cumberland cover art" width="560" height="560" loading="lazy"><span class="t">7PM in Cumberland</span><span class="m">Single, 2026</span></a>
+      <a class="rel cov" href="https://ffm.to/loseyouagainjay" target="_blank" rel="noopener"><img src="img/jay-activist-lose-you-again-single-cover.jpg" alt="Jay Activist – Lose You Again cover art" width="560" height="560" loading="lazy"><span class="t">Lose You Again</span><span class="m">Single, 2025</span></a>
+      <a class="rel cov" href="https://music.apple.com/us/album/you-knew-what-this-was/6818676686" target="_blank" rel="noopener"><img src="img/jay-activist-you-knew-what-this-was-album-cover.jpg" alt="Jay Activist – You Knew What This Was cover art" width="560" height="560" loading="lazy"><span class="t">You Knew What This Was</span><span class="m">Album, 2025</span></a>
     </div>
-  </section>
-
-  <section class="sec problem" id="problem">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Who's the problem?</h2>
-        <span class="label">Audience participation required</span>
+    <div class="lists">
+      <div>
+        <h3>More releases</h3>
+        <ul>
+          <li><a class="rel row" href="https://music.apple.com/us/album/the-act-pack-love-edition-ep/1876981800" target="_blank" rel="noopener"><span class="t">The Act Pack Love Edition</span><span class="m">EP, 2026</span></a></li>
+          <li><a class="rel row" href="https://music.apple.com/us/album/the-lifestyle-parade-on-tara-blvd-single/1895416297" target="_blank" rel="noopener"><span class="t">The Lifestyle / Parade on Tara Blvd</span><span class="m">Single, 2026</span></a></li>
+          <li><a class="rel row" href="https://music.apple.com/us/album/sugar-honey-iced-tea-ep/6821020973" target="_blank" rel="noopener"><span class="t">Sugar Honey Iced Tea</span><span class="m">EP, 2025</span></a></li>
+          <li><a class="rel row" href="https://music.apple.com/us/album/the-act-pack-vol-1-ep/1826112802" target="_blank" rel="noopener"><span class="t">The Act Pack, Vol. 1</span><span class="m">EP, 2025</span></a></li>
+          <li><a class="rel row" href="https://music.apple.com/us/album/love-yourself-single/1810799282" target="_blank" rel="noopener"><span class="t">Love Yourself</span><span class="m">Single, 2025</span></a></li>
+          <li><a class="rel row" href="https://music.apple.com/us/album/sacrifices-single/1802129488" target="_blank" rel="noopener"><span class="t">SACRIFICES</span><span class="m">Single, 2025</span></a></li>
+        </ul>
       </div>
-      <div class="game">
-        <div class="card" id="card" aria-live="polite">
-          <div class="count" id="count">Case 1 of 10</div>
-          <p class="scenario" id="scenario"></p>
-          <div class="choices" id="choices">
-            <button type="button" class="me" data-a="me" id="btn-me">Me</button>
-            <button type="button" data-a="them" id="btn-them">Them</button>
-            <button type="button" data-a="both" id="btn-both">Both of us</button>
-          </div>
-          <div class="tally" id="tally" aria-hidden="true"></div>
-        </div>
-        <aside class="classified">
-          <div class="label" style="color:var(--gold)">Classified</div>
-          <div class="hl">We listen. We don't judge. You might be the problem.</div>
-          <p>Still not sure? Call the hotline and tell it to us straight.</p>
-          <div class="phone">1-800-IM-THE-PROBLEM</div>
-          <div class="phone">(404) 654-3252</div>
-        </aside>
+      <div>
+        <h3>Features</h3>
+        <ul>
+          <li><a class="rel row" href="https://music.apple.com/us/album/ghetto-angels-feat-jay-activist-single/6786405152" target="_blank" rel="noopener"><span class="t">GHETTO ANGELS</span><span class="m">2026</span></a></li>
+          <li><a class="rel row" href="https://music.apple.com/us/album/rrc-episode-10-feat-jiah-jay-activist-pryce-single/1866855828" target="_blank" rel="noopener"><span class="t">RRC Episode 10</span><span class="m">2026</span></a></li>
+          <li><a class="rel row" href="https://music.apple.com/us/album/ygmco-feat-calvin-merazh-jay-activist-single/1865748639" target="_blank" rel="noopener"><span class="t">YGMCO</span><span class="m">2026</span></a></li>
+          <li><a class="rel row" href="https://music.apple.com/us/album/slide-feat-jay-activist-single/1847053138" target="_blank" rel="noopener"><span class="t">Slide</span><span class="m">2025</span></a></li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="music">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2>Music</h2>
-        <a class="viewall" href="https://open.spotify.com/artist/6lEsbycrGkZFkJ1bvrCBGS" target="_blank" rel="noopener">View all</a>
-      </div>
-      <div class="sub-head first"><h3>Albums &amp; EPs</h3><span class="label">Projects</span></div>
-      <div class="grid trio">
-        <a class="rel" href="https://ffm.to/youtheproblem" target="_blank" rel="noopener"><div class="gcover"><img src="img/jay-activist-maybe-im-the-problem-cover-art.jpg" alt="Jay Activist – Maybe I&#x27;m the Problem cover art" loading="lazy"></div><h3>Maybe I'm the Problem</h3><div class="meta">Super single · 3 tracks · 2026</div><span class="go">Stream / Download</span></a>
-        <a class="rel" href="https://music.apple.com/us/album/you-knew-what-this-was/6818676686" target="_blank" rel="noopener"><div class="gcover"><img src="img/jay-activist-you-knew-what-this-was-album-cover.jpg" alt="Jay Activist – You Knew What This Was cover art" loading="lazy"></div><h3>You Knew What This Was</h3><div class="meta">Album · 9 tracks · 2025</div><span class="go">Stream / Download</span></a>
-        <a class="rel" href="https://music.apple.com/us/album/sugar-honey-iced-tea-ep/6821020973" target="_blank" rel="noopener"><div class="gcover"><img src="img/jay-activist-sugar-honey-iced-tea-ep-cover.jpg" alt="Jay Activist – Sugar Honey Iced Tea cover art" loading="lazy"></div><h3>Sugar Honey Iced Tea</h3><div class="meta">EP · 4 tracks · 2025</div><span class="go">Stream / Download</span></a>
-      </div>
-
-      <div class="sub-head"><h3>The Act Pack</h3><span class="label">Series</span></div>
-      <div class="grid duo">
-        <a class="rel" href="https://music.apple.com/us/album/the-act-pack-love-edition-ep/1876981800" target="_blank" rel="noopener"><div class="gcover"><img src="img/jay-activist-the-act-pack-love-edition-cover.jpg" alt="Jay Activist – The Act Pack Love Edition cover art" loading="lazy"></div><h3>The Act Pack Love Edition</h3><div class="meta">EP · 5 tracks · 2026</div><span class="go">Stream / Download</span></a>
-        <a class="rel" href="https://music.apple.com/us/album/the-act-pack-vol-1-ep/1826112802" target="_blank" rel="noopener"><div class="gcover"><img src="img/jay-activist-the-act-pack-vol-1-cover.jpg" alt="Jay Activist – The Act Pack, Vol. 1 cover art" loading="lazy"></div><h3>The Act Pack, Vol. 1</h3><div class="meta">EP · 6 tracks · 2025</div><span class="go">Stream / Download</span></a>
-      </div>
-
-      <div class="sub-head"><h3>Singles</h3><span class="label">Latest</span></div>
-      <div class="grid">
-        <a class="rel" href="https://onerpm.link/564025314005" target="_blank" rel="noopener"><div class="gcover"><img src="https://i.ffmcdn.com/v1/ffm-delivery-1/2IP3t7-wp7YQY0OBrDhTMAaSz2ei2rUZ/w_1108,h_1108,c_lfill,f_jpg/link/65412c3e26000020770bf60e/6af4c62f2d00002600915d06_ec6b939e364f616537b4907793239d8c.jpeg.img" alt="Jay Activist – 7PM in Cumberland cover art" loading="lazy"></div><h3>7PM in Cumberland</h3><div class="meta">Single · 2026</div><span class="go">Stream / Download</span></a>
-        <a class="rel" href="https://music.apple.com/us/album/the-lifestyle-parade-on-tara-blvd-single/1895416297" target="_blank" rel="noopener"><div class="gcover"><img src="img/jay-activist-lifestyle-parade-on-tara-blvd-cover.jpg" alt="Jay Activist – The Lifestyle / Parade on Tara Blvd cover art" loading="lazy"></div><h3>The Lifestyle / Parade on Tara Blvd</h3><div class="meta">Single · 2026</div><span class="go">Stream / Download</span></a>
-        <a class="rel" href="https://ffm.to/loseyouagainjay" target="_blank" rel="noopener"><div class="gcover"><img src="img/jay-activist-lose-you-again-single-cover.jpg" alt="Jay Activist – Lose You Again cover art" loading="lazy"></div><h3>Lose You Again</h3><div class="meta">Single · 2025</div><span class="go">Stream / Download</span></a>
-        <a class="rel" href="https://music.apple.com/us/album/love-yourself-single/1810799282" target="_blank" rel="noopener"><div class="gcover"><img src="img/jay-activist-love-yourself-single-cover.jpg" alt="Jay Activist – Love Yourself cover art" loading="lazy"></div><h3>Love Yourself</h3><div class="meta">Single · 2025</div><span class="go">Stream / Download</span></a>
-        <a class="rel" href="https://music.apple.com/us/album/sacrifices-single/1802129488" target="_blank" rel="noopener"><div class="gcover"><img src="img/jay-activist-sacrifices-single-cover.jpg" alt="Jay Activist – SACRIFICES cover art" loading="lazy"></div><h3>SACRIFICES</h3><div class="meta">Single · 2025</div><span class="go">Stream / Download</span></a>
-      </div>
-
-      <div class="sub-head"><h3>Features</h3><span class="label">Appears on</span></div>
-      <div class="grid">
-        <a class="rel" href="https://music.apple.com/us/album/ghetto-angels-feat-jay-activist-single/6786405152" target="_blank" rel="noopener"><div class="gcover"><img src="img/ghetto-angels-feat-jay-activist-cover.jpg" alt="Jay Activist – GHETTO ANGELS cover art" loading="lazy"></div><h3>GHETTO ANGELS</h3><div class="meta">feat. Jay Activist · 2026</div><span class="go">Stream</span></a>
-        <a class="rel" href="https://music.apple.com/us/album/rrc-episode-10-feat-jiah-jay-activist-pryce-single/1866855828" target="_blank" rel="noopener"><div class="gcover"><img src="img/rrc-episode-10-feat-jay-activist-cover.jpg" alt="Jay Activist – RRC Episode 10 cover art" loading="lazy"></div><h3>RRC Episode 10</h3><div class="meta">feat. Jiah, Jay Activist &amp; Pryce · 2026</div><span class="go">Stream</span></a>
-        <a class="rel" href="https://music.apple.com/us/album/ygmco-feat-calvin-merazh-jay-activist-single/1865748639" target="_blank" rel="noopener"><div class="gcover"><img src="img/ygmco-feat-jay-activist-cover.jpg" alt="Jay Activist – YGMCO cover art" loading="lazy"></div><h3>YGMCO</h3><div class="meta">feat. Calvin Merazh &amp; Jay Activist · 2026</div><span class="go">Stream</span></a>
-        <a class="rel" href="https://music.apple.com/us/album/slide-feat-jay-activist-single/1847053138" target="_blank" rel="noopener"><div class="gcover"><img src="img/slide-feat-jay-activist-cover.jpg" alt="Jay Activist – Slide cover art" loading="lazy"></div><h3>Slide</h3><div class="meta">feat. Jay Activist · 2025</div><span class="go">Stream</span></a>
-      </div>
-
-      <div class="sub-head" id="videos"><h3>Videos</h3><a class="label" href="https://www.youtube.com/@JayActivist1/videos" target="_blank" rel="noopener">All on YouTube</a></div>
-      <div class="vgrid">
-        <a class="vid" href="https://www.youtube.com/watch?v=NkQpI4W0NTc" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/NkQpI4W0NTc/maxresdefault.jpg" alt="Jay Activist – 7PM in Cumberland lyric video still" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>7PM in Cumberland</h3><div class="meta">Official lyric video</div></a>
-        <a class="vid" href="https://www.youtube.com/watch?v=DAsVwH232Zc" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/DAsVwH232Zc/maxresdefault.jpg" alt="Jay Activist – Int’l Players Anthem (Remix) visualizer still" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>Int’l Players Anthem (Remix)</h3><div class="meta">Official visualizer</div></a>
-        <a class="vid" href="https://www.youtube.com/watch?v=FPeHYiKhoKs" target="_blank" rel="noopener"><div class="thumb"><img src="img/jay-activist-the-lifestyle-ft-wavy-h2o-music-video.jpg" alt="Jay Activist – The Lifestyle (ft. WAVY H2O) music video still" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>The Lifestyle (ft. WAVY H2O)</h3><div class="meta">Visualizer</div></a>
-        <a class="vid" href="https://www.youtube.com/watch?v=pspQSCAQSA0" target="_blank" rel="noopener"><div class="thumb"><img src="img/jay-activist-lose-you-again-music-video-ft-kaliyah-lyric.jpg" alt="Jay Activist – Lose You Again (ft. Kaliyah Lyric) music video still" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>Lose You Again (ft. Kaliyah Lyric)</h3><div class="meta">Official music video</div></a>
-        <a class="vid" href="https://www.youtube.com/watch?v=gBO15A4hEJo" target="_blank" rel="noopener"><div class="thumb"><img src="img/jay-activist-my-life-music-video.jpg" alt="Jay Activist – My Life music video still" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>My Life</h3><div class="meta">Official music video</div></a>
-        <a class="vid" href="https://www.youtube.com/watch?v=-tVIai7rp9w" target="_blank" rel="noopener"><div class="thumb"><img src="img/jay-activist-see-you-go-visualizer.jpg" alt="Jay Activist – See You Go music video still" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>See You Go</h3><div class="meta">Official visualizer</div></a>
-        <a class="vid" href="https://www.youtube.com/watch?v=YiAfT0M36UQ" target="_blank" rel="noopener"><div class="thumb"><img src="img/jay-activist-you-knew-what-this-was-album-trailer.jpg" alt="Jay Activist – You Knew What This Was music video still" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>You Knew What This Was</h3><div class="meta">Album trailer</div></a>
-        <a class="vid" href="https://www.youtube.com/watch?v=MLywlACh5p4" target="_blank" rel="noopener"><div class="thumb"><img src="img/jay-activist-tonight-visualizer.jpg" alt="Jay Activist – Tonight music video still" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>Tonight</h3><div class="meta">Official visualizer</div></a>
-        <a class="vid" href="https://www.youtube.com/watch?v=JLyiLOo1GVM" target="_blank" rel="noopener"><div class="thumb"><img src="img/jay-activist-sugar-honey-iced-tea-live-center-stage-atlanta.jpg" alt="Jay Activist – Sugar Honey Iced Tea music video still" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>Sugar Honey Iced Tea</h3><div class="meta">Live at Center Stage 2025</div></a>
-        <a class="vid" href="https://www.youtube.com/watch?v=uln7BrAY3MQ" target="_blank" rel="noopener"><div class="thumb"><img src="img/jay-activist-love-yourself-music-video.jpg" alt="Jay Activist – Love Yourself music video still" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>Love Yourself</h3><div class="meta">Official music video</div></a>
-        <a class="vid" href="https://www.youtube.com/watch?v=1TBlnHO-oB0" target="_blank" rel="noopener"><div class="thumb"><img src="img/jay-activist-sacrifices-music-video.jpg" alt="Jay Activist – SACRIFICES music video still" loading="lazy"><span class="play" aria-hidden="true"></span></div><h3>SACRIFICES</h3><div class="meta">Official music video</div></a>
-      </div>
+  <section class="sec pad" id="videos">
+    <div class="head"><h2>Videos</h2><a class="link" href="https://www.youtube.com/@JayActivist1/videos" target="_blank" rel="noopener">All on YouTube</a></div>
+    <div class="vids">
+      <a class="vid" href="https://www.youtube.com/watch?v=pspQSCAQSA0" target="_blank" rel="noopener"><span class="thumb"><img src="img/jay-activist-lose-you-again-music-video-ft-kaliyah-lyric.jpg" alt="Jay Activist – Lose You Again (ft. Kaliyah Lyric) video still" loading="lazy"><span class="play" aria-hidden="true"></span></span><span class="t">Lose You Again (ft. Kaliyah Lyric)</span><span class="m">Official music video</span></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=NkQpI4W0NTc" target="_blank" rel="noopener"><span class="thumb"><img src="https://i.ytimg.com/vi/NkQpI4W0NTc/maxresdefault.jpg" alt="Jay Activist – 7PM in Cumberland video still" loading="lazy"><span class="play" aria-hidden="true"></span></span><span class="t">7PM in Cumberland</span><span class="m">Official lyric video</span></a>
+      <a class="vid" href="https://www.youtube.com/watch?v=JLyiLOo1GVM" target="_blank" rel="noopener"><span class="thumb"><img src="img/jay-activist-live-at-vinyl-atlanta.jpg" alt="Jay Activist – Sugar Honey Iced Tea video still" loading="lazy" style="object-position:70% 50%"><span class="play" aria-hidden="true"></span></span><span class="t">Sugar Honey Iced Tea</span><span class="m">Live at Center Stage, 2025</span></a>
     </div>
   </section>
 
+  <section class="sec pad" id="merch">
+    <div class="head"><h2>Til Death We Do Art</h2><a class="link" href="https://jay-activist-store.myshopify.com/collections/all?sort_by=price-descending" target="_blank" rel="noopener">Shop all merch</a></div>
+    <div class="hoods">
+      <a class="hood" href="https://jay-activist-store.myshopify.com/products/tdwda-hoodie-black" target="_blank" rel="noopener"><span class="ph"><img src="img/jay-activist-tdwda-hoodie-black.jpg" alt="Black TDWDA hoodie with Til Death We Do Art script and a red rose" width="900" height="900" loading="lazy"></span><span class="t"><span>TDWDA Hoodie, Black</span> <span>$50</span></span><span class="m">Heavyweight, S–4XL</span></a>
+      <a class="hood" href="https://jay-activist-store.myshopify.com/products/tdwda-hoodie-sand" target="_blank" rel="noopener"><span class="ph"><img src="img/jay-activist-tdwda-hoodie-sand.jpg" alt="Sand TDWDA hoodie with Til Death We Do Art script and a red rose" width="900" height="900" loading="lazy"></span><span class="t"><span>TDWDA Hoodie, Sand</span> <span>$50</span></span><span class="m">Heavyweight, XS–3XL</span></a>
+    </div>
+    <p class="small">Collection 001. Made to order, ships in 7–10 business days.</p>
+  </section>
 
-
-  <section class="sec" id="listeners">
-    <div class="wrap">
-      <div class="sec-head">
+  <section class="sec pad" id="listeners">
+    <div class="two">
+      <div class="stack">
         <h2>Where you're listening</h2>
-        <span class="label" id="map-updated">Updated weekly</span>
+        <p class="body" id="map-lede"></p>
+        <div class="view-toggle" role="group" aria-label="Map view">
+          <button type="button" data-view="us" aria-pressed="true">US</button>
+          <button type="button" data-view="world" aria-pressed="false">Worldwide</button>
+        </div>
+        <div class="finder">
+          <label class="field">Find your city<input id="city-find" type="search" placeholder="Atlanta, Lagos, London…" autocomplete="off"></label>
+          <p class="find-msg" id="find-msg" aria-live="polite"></p>
+        </div>
+        <details class="all-cities"><summary>See all cities</summary><ol class="city-list" id="city-list"></ol></details>
       </div>
-      <div class="view-toggle" role="group" aria-label="Map view">
-        <button type="button" data-view="us" aria-pressed="true">US</button>
-        <button type="button" data-view="world" aria-pressed="false">Worldwide</button>
-      </div>
-      <p class="map-lede" id="map-lede">These are the top US cities playing Jay Activist on Spotify and Apple Music right now. Find yours, and if it's not here yet, run it up.</p>
-      <div class="map-stats" id="map-stats"></div>
-      <div class="map-layout">
+      <div>
         <div class="map-frame" id="map-frame">
           <svg id="map" viewBox="0 0 960 500" role="img" aria-label="Map of top listener cities"></svg>
           <div class="map-note" id="map-note">Loading map…</div>
           <div class="map-tip" id="map-tip" hidden></div>
-          <div class="map-foot"><span>Circle size = Spotify + Apple Music activity</span><span id="map-source">Spotify · last 28 days</span></div>
         </div>
-        <div class="city-panel">
-          <label for="city-find">Find your city</label>
-          <input id="city-find" type="search" placeholder="Atlanta, Lagos, London…" autocomplete="off">
-          <p class="find-msg" id="find-msg" aria-live="polite"></p>
-          <ol class="city-list" id="city-list"></ol>
+        <p class="small" style="margin-top:12px"><span id="map-source"></span>. <span id="map-updated"></span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec pad" id="booking">
+    <div class="two" id="about">
+      <img class="sq" style="object-position:50% 62%" src="img/jay-activist-atlanta-rnb-singer-live-on-stage.jpg" alt="Jay Activist singing live on stage in Atlanta" width="1000" height="1500" loading="lazy">
+      <div class="stack">
+        <h2>He didn't wait for a moment, he built one</h2>
+        <p class="body">Southside Atlanta artist moving between R&amp;B and rap, telling stories about love, ambition, situationships and growth.</p>
+        <div class="btns" style="column-gap:28px">
+          <a class="btn" href="mailto:jayactivistmanagement@gmail.com?subject=Booking%20Jay%20Activist">Book Jay</a>
+          <a class="link" href="/epk/">Full bio and press kit</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="sec follow" id="follow">
-    <div class="wrap">
-      <div>
-        <span class="label">Stay in the loop</span>
-        <h2>Follow Jay Activist</h2>
-        <p>New music, behind-the-scenes clips, and the first word on what's next.</p>
-        <div class="signup">
-          <div>
-            <b>Get on the email list</b>
-            <span>Drops, shows and pre-saves before anyone else.</span>
-          </div>
-          <form class="nl-form" id="nl-form" novalidate>
-            <label class="sr" for="nl-name">First name (optional)</label>
-            <input id="nl-name" type="text" autocomplete="given-name" maxlength="40" placeholder="First name">
-            <label class="sr" for="nl-email">Email address</label>
-            <input id="nl-email" type="email" autocomplete="email" placeholder="you@email.com" required>
-            <label class="sr" for="nl-phone">Phone number (optional, for texts)</label>
-            <input id="nl-phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="Phone (optional, for texts)">
-            <button type="submit" class="listen" id="nl-go">Sign up</button>
-            <label class="unlock-sms nl-sms" id="nl-sms-wrap" hidden><input type="checkbox" id="nl-sms"><span>Yes, text me new music and show updates from Jay Activist. Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to opt out. Consent isn't required to sign up.</span></label>
-          </form>
-          <p class="nl-msg" id="nl-msg" aria-live="polite"></p>
-        </div>
+  <section class="pad follow" id="follow">
+    <div class="two">
+      <div class="stack">
+        <h2>Hear it first</h2>
+        <p class="body">Drops, shows and pre-saves before anyone else.</p>
       </div>
-      <div class="socials">
-        <a href="https://open.spotify.com/artist/6lEsbycrGkZFkJ1bvrCBGS" target="_blank" rel="noopener">Spotify <span>Follow</span></a>
-        <a href="https://music.apple.com/us/artist/jay-activist/1465915308" target="_blank" rel="noopener">Apple Music <span>Follow</span></a>
-        <a href="https://www.youtube.com/@JayActivist1" target="_blank" rel="noopener">YouTube <span>@JayActivist1</span></a>
-        <a href="https://www.instagram.com/thejayactivist/" target="_blank" rel="noopener">Instagram <span>@thejayactivist</span></a>
-        <a href="https://www.tiktok.com/@jayactivist" target="_blank" rel="noopener">TikTok <span>@jayactivist</span></a>
-        <a href="https://soundcloud.com/jayactivist" target="_blank" rel="noopener">SoundCloud <span>jayactivist</span></a>
-        <a class="store" href="https://jay-activist-store.myshopify.com/collections/all?sort_by=price-descending" target="_blank" rel="noopener" style="grid-column:1/-1">Merch store <span>Shop now</span></a>
+      <div>
+        <form class="nl-form" id="nl-form" novalidate>
+          <label class="field">First name (optional)<input id="nl-name" type="text" autocomplete="given-name" maxlength="40"></label>
+          <label class="field">Email<input id="nl-email" type="email" autocomplete="email" placeholder="you@email.com" required></label>
+          <label class="field">Phone, for texts (optional)<input id="nl-phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20"></label>
+          <label class="nl-sms" id="nl-sms-wrap" hidden><input type="checkbox" id="nl-sms"><span>Yes, text me new music and show updates from Jay Activist. Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to opt out. Consent isn't required to sign up.</span></label>
+          <button type="submit" class="btn red" id="nl-go">Sign up</button>
+        </form>
+        <p class="nl-msg" id="nl-msg" aria-live="polite"></p>
       </div>
     </div>
   </section>
 </main>
 
-<footer id="booking">
-  <div class="wrap">
-    <div class="foot-top">
-      <div>
-        <div class="foot-logo">Jay Activist</div>
-        <p style="margin:12px 0 0;max-width:36ch">Atlanta. R&amp;B and hip-hop with Caribbean roots.</p>
-      </div>
-      <div>
-        <h4>Booking &amp; management</h4>
-        <div class="email"><code id="mgmt">jayactivistmanagement@gmail.com</code><button type="button" data-copy="mgmt" id="copy-mgmt">Copy</button></div>
-        <h4 style="margin-top:18px">Music &amp; business</h4>
-        <div class="email"><code id="direct">jayactivist41@gmail.com</code><button type="button" data-copy="direct" id="copy-direct">Copy</button></div>
-      </div>
-      <div>
-        <h4>Listen &amp; follow</h4>
-        <ul>
-          <li><a href="https://open.spotify.com/artist/6lEsbycrGkZFkJ1bvrCBGS" target="_blank" rel="noopener">Spotify</a></li>
-          <li><a href="https://music.apple.com/us/artist/jay-activist/1465915308" target="_blank" rel="noopener">Apple Music</a></li>
-          <li><a href="https://www.youtube.com/@JayActivist1" target="_blank" rel="noopener">YouTube</a></li>
-          <li><a href="https://www.instagram.com/thejayactivist/" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.tiktok.com/@jayactivist" target="_blank" rel="noopener">TikTok</a></li>
-          <li><a href="https://jay-activist-store.myshopify.com/collections/all?sort_by=price-descending" target="_blank" rel="noopener">Store</a></li>
-          <li><a href="#follow">Email list</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="foot-bottom"><span>© 2026 Jay Activist</span><span><a href="/press/">Press</a> · <a href="/epk/">EPK</a> · Atlanta, GA</span></div>
-  </div>
+<footer class="pad">
+  <nav aria-label="Elsewhere">
+    <a href="https://open.spotify.com/artist/6lEsbycrGkZFkJ1bvrCBGS" target="_blank" rel="noopener">Spotify</a>
+    <a href="https://music.apple.com/us/artist/jay-activist/1465915308" target="_blank" rel="noopener">Apple Music</a>
+    <a href="https://www.youtube.com/@JayActivist1" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.instagram.com/thejayactivist/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.tiktok.com/@jayactivist" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://soundcloud.com/jayactivist" target="_blank" rel="noopener">SoundCloud</a>
+    <a href="/press/">Press</a>
+  </nav>
+  <p class="small mail">Booking: <a href="mailto:jayactivistmanagement@gmail.com">jayactivistmanagement@gmail.com</a><br>Music and business: <a href="mailto:jayactivist41@gmail.com">jayactivist41@gmail.com</a></p>
+  <p class="small">© 2026 Jay Activist, Atlanta</p>
 </footer>
 
 <!--
@@ -877,13 +453,14 @@ footer a:hover{text-decoration:underline}
   document.getElementById('map-updated').textContent = 'Updated ' + fmtDate(data.updated);
   document.getElementById('map-source').textContent = data.source;
 
-  const lede = document.getElementById('map-lede'), stats = document.getElementById('map-stats');
+  const lede = document.getElementById('map-lede');
   const list = document.getElementById('city-list');
   const svg = document.getElementById('map'), note = document.getElementById('map-note'), tip = document.getElementById('map-tip'), frame = document.getElementById('map-frame');
   const toggle = document.querySelectorAll('.view-toggle button');
+  const andList = a => a.slice(0,-1).join(', ') + ' and ' + a[a.length-1];
   const LEDE = {
-    us: "These are the top US cities playing Jay Activist on Spotify and Apple Music right now. Find yours, and if it's not here yet, run it up.",
-    world: "And it doesn't stop at the border. These are the top cities playing Jay Activist around the world right now."
+    us: () => `${andList(cities.slice(0,5).map(c=>c.name))} lead ${cities.length} US cities. If yours isn't here yet, run it up.`,
+    world: () => `${cities.length} cities in ${allCountries.size} countries are playing Jay Activist right now.`
   };
   let view = 'us', cities = [], max = 1, dots = [];
 
@@ -942,14 +519,8 @@ footer a:hover{text-decoration:underline}
     cities = view === 'us' ? all.filter(isUS) : all;
     max = cities.length ? cities[0].n : 1;
     toggle.forEach(b=>b.setAttribute('aria-pressed', b.dataset.view===view));
-    lede.textContent = LEDE[view];
+    lede.textContent = LEDE[view]();
     svg.setAttribute('aria-label', view==='us' ? 'US map of top listener cities' : 'World map of top listener cities');
-    stats.innerHTML = view === 'us'
-      ? `<div><b>${cities.length}</b><span>Top US cities</span></div>
-         <div><b>${allCountries.size}</b><span>Countries worldwide</span></div>`
-      : `<div><b>${cities.length}</b><span>Top cities</span></div>
-         <div><b>${allCountries.size}</b><span>Countries</span></div>
-         <div><b>${all.filter(c=>!isUS(c)).length}</b><span>Cities outside the US</span></div>`;
     list.innerHTML = cities.map((c,i)=>`<li data-i="${i}" tabindex="0"><span class="n">${c.name}</span><span class="c">${isUS(c)&&view==='us'?'':c.country+' · '}${data.showCounts?counts(c):plat(c)}</span><span class="bar-r"><i style="width:${Math.max(6,Math.round(c.n/max*100))}%"></i></span></li>`).join('');
     list.scrollTop = 0;
     if(mapReady) drawMap();
@@ -987,250 +558,6 @@ function jaEmailSuggest(e){
   let best=null, bd=3; for(const k of known){ const x=lev(d,k); if(x<bd){bd=x;best=k;} }
   return best && bd<=2 ? m[1]+'@'+best : null;
 }
-/* ---------- who's the problem ---------- */
-(function(){
-  const cases = [
-    "You've been “talking” for five months. Neither of you has said what this is.",
-    "They texted “wyd” at 1:47am. You answered in under a minute.",
-    "You said you didn't want anything serious. Now you're mad they believed you.",
-    "They watched your story in 30 seconds but left your text on read for two days.",
-    "You told them you need space. Then you texted them the same night.",
-    "You went through their following list to see who they just followed.",
-    "You both said “we're just friends.” Nobody believes you, including you.",
-    "You still have their playlist on repeat. It's been a year.",
-    "You told your friends you're done. You're still texting them good morning.",
-    "You knew what this was. You stayed anyway."
-  ];
-  const verdicts = {
-    me: ["Maybe you're the problem.", "At least you're honest about it. Press play on track one."],
-    them: ["They're the problem. Allegedly.", "Call the hotline and tell your side."],
-    both: ["You're both the problem.", "That's a situationship. There's a whole album about it."]
-  };
-  let i = 0, picks = [];
-  const card = document.getElementById('card'); const fresh = card.innerHTML;
-  const PLAYER = `<div class="g-player"><span class="label">Your verdict has a soundtrack</span>
-      <iframe title="Maybe I'm the Problem on Spotify" src="https://open.spotify.com/embed/track/4hUbMbwKZE0y3UrZ2wF9p7?utm_source=jayactivist&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>`;
-  let lastVerdict = '';
-  function shareThem(){
-    window.dispatchEvent(new CustomEvent('ja:track',{detail:'Game: tapped send to them'}));
-    const url='https://jayactivist.com/problem', text=`I took the "Who's the Problem?" test and got: ${lastVerdict} Your turn. Who's really the problem?`;
-    const msg=document.getElementById('share-msg');
-    if(navigator.share){ navigator.share({title:"Who's the Problem?", text, url}).catch(()=>{}); return; }
-    const done=()=>{ if(msg) msg.textContent='Link copied. Paste it in their DMs.'; };
-    try{ navigator.clipboard.writeText(text+' '+url).then(done, ()=>{ location.href='sms:?&body='+encodeURIComponent(text+' '+url); }); }
-    catch(_){ location.href='sms:?&body='+encodeURIComponent(text+' '+url); }
-  }
-  card.addEventListener('click', e=>{
-    if(e.target.closest('#share-them')){ shareThem(); return; }
-    const s=e.target.closest('button.sug');
-    if(s){ const ei=document.getElementById('ul-email'); if(ei){ ei.value=s.dataset.fix; ei.focus(); } const er=document.getElementById('ul-err'); if(er) er.textContent=''; }
-  });
-
-  let sc, ct, tally;
-  function bind(){
-    sc = document.getElementById('scenario'); ct = document.getElementById('count'); tally = document.getElementById('tally');
-    document.getElementById('choices').addEventListener('click', e=>{
-      const b = e.target.closest('button'); if(!b) return;
-      if(i===0) window.dispatchEvent(new CustomEvent('ja:track',{detail:'Game: started'})); picks[i] = b.dataset.a; i++;
-      i < cases.length ? show() : finish();
-    });
-  }
-  function show(){
-    ct.textContent = `Case ${i+1} of ${cases.length}`; sc.textContent = cases[i];
-    tally.innerHTML = cases.map((_,k)=>`<i class="${picks[k]||''}"></i>`).join('');
-  }
-  // Mailchimp: paste the form "action" URL from your Embedded Signup Form here.
-  const MC_POST = 'https://linktr.us12.list-manage.com/subscribe/post?u=5882d1edc44c3d79a439530df&id=985b05e2d5';
-  // Google Sheet: paste the Apps Script web app URL here (Deploy > Web app).
-  const SHEET_POST = 'https://script.google.com/macros/s/AKfycbzuARHsLFgU0ONZSMOAD0Wgp7nQxcdx1k4sOmDwTkFgeU39d1uigo676LCO0KvsyWnhoA/exec';
-  const takes = [
-    { me:"You let five months pass without asking. That silence was a choice.",
-      them:"They've had five months to define it. Their silence is an answer.",
-      both:"Two grown people scared of one conversation. Classic." },
-    { me:"Under a minute at 1:47am? You're not waiting on them, you're on call.",
-      them:"A 1:47am “wyd” isn't romance. It's a booty call with punctuation.",
-      both:"They sent it, you answered. Y'all built this routine together." },
-    { me:"You set the terms. They just read them out loud.",
-      them:"If they saw you catching feelings and played dumb, that's on them.",
-      both:"Nobody said what they meant. That's how you end up here." },
-    { me:"If you're tracking how fast they view your story, you're already in too deep.",
-      them:"Your story in 30 seconds and your text in two days? They saw it. They chose.",
-      both:"Y'all talk in views and read receipts. That's not communication." },
-    { me:"You asked for space and then filled it yourself. That's not a boundary, that's a pause.",
-      them:"If they kept reaching out until you gave in, they didn't respect the space you asked for.",
-      both:"One asked for space, the other never gave it. Neither of you meant it." },
-    { me:"Checking their following list is a full-time job you gave yourself.",
-      them:"If they gave you a reason to check, the trust was already gone.",
-      both:"When trust is low on both sides, the following list becomes evidence." },
-    { me:"If you have to keep saying “just friends,” you're trying to convince yourself.",
-      them:"They keep the “friends” label because it lets them have you without the title.",
-      both:"Everyone around y'all already knows. It's only “just friends” until somebody says it out loud." },
-    { me:"A year later and still on repeat? The playlist isn't the problem.",
-      them:"Leaving you the soundtrack and no closure is cold.",
-      both:"Some songs just stay. Heal at your own pace." },
-    { me:"You're not done. You just announced it.",
-      them:"If they reply to every good morning, they're keeping you close on purpose.",
-      both:"Y'all keep the door cracked because neither of you wants to close it." },
-    { me:"You read the terms and signed anyway. That's on you.",
-      them:"If they kept the door half open, they knew what they were doing.",
-      both:"You knew. They knew. Nobody said stop." }
-  ];
-  const tiers = [[80,"Certified Problem"],[60,"Lowkey the Problem"],[40,"Situationship Certified"],[20,"Mostly Not the Problem"],[0,"Certified Innocent (allegedly)"]];
-  const label = {me:'Me', them:'Them', both:'Both of us'};
-  const esc = s => String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-  function finish(){
-    const n = {me:0,them:0,both:0}; picks.forEach(p=>n[p]++);
-    const top = Object.keys(n).sort((a,b)=>n[b]-n[a])[0];
-    const [h,s] = verdicts[top]; lastVerdict = h; window.dispatchEvent(new CustomEvent('ja:track',{detail:'Game: finished, verdict '+top}));
-    const score = Math.round((n.me + n.both*0.5) / cases.length * 100);
-    const tier = tiers.find(t=>score>=t[0])[1];
-    card.innerHTML = `<div class="count">Verdict · ${n.me} me · ${n.them} them · ${n.both} both</div>
-      <p class="verdict">${h}</p><p style="margin:0">${s}</p>
-      ${PLAYER}
-      <form class="unlock-form" id="unlock-form" novalidate>
-        <div class="unlock-head"><b>Unlock your Problem Score</b><span>Get your score card to post and the full breakdown of every answer.</span></div>
-        <div class="unlock-fields">
-          <label for="ul-name">First name<input id="ul-name" name="FNAME" autocomplete="given-name" required maxlength="40" placeholder="Your name"></label>
-          <label for="ul-email">Email<input id="ul-email" name="EMAIL" type="email" autocomplete="email" required placeholder="you@email.com"></label>
-          <label for="ul-phone" class="ul-wide"><span>Phone <i>(optional, for texts)</i></span><input id="ul-phone" name="PHONE" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" placeholder="(404) 555-0123"></label>
-        </div>
-        <label class="unlock-sms" id="ul-sms-wrap" hidden><input type="checkbox" id="ul-sms"><span>Yes, text me new music and show updates from Jay Activist. Msg &amp; data rates may apply. Msg frequency varies. Reply STOP to opt out. Consent isn't required to unlock your score.</span></label>
-        <button type="submit" class="listen" id="ul-go">Unlock my score</button>
-        <p class="unlock-fine">By unlocking, you join Jay Activist's email list for new music and shows. Unsubscribe anytime.</p>
-        <p class="unlock-err" id="ul-err" aria-live="polite"></p>
-      </form>
-      <div class="choices"><button type="button" class="share-them" id="share-them">Send this to them</button><button type="button" id="again">Play again</button></div>
-      <p class="share-msg" id="share-msg" aria-live="polite"></p>`;
-    document.getElementById('again').addEventListener('click',()=>{ i=0; picks=[]; card.innerHTML=fresh; bind(); show(); });
-    const phoneIn = document.getElementById('ul-phone'), smsWrap = document.getElementById('ul-sms-wrap');
-    phoneIn.addEventListener('input', ()=>{ smsWrap.hidden = !phoneIn.value.trim(); });
-    document.getElementById('unlock-form').addEventListener('submit', e=>{
-      e.preventDefault();
-      const name = document.getElementById('ul-name').value.trim();
-      const email = document.getElementById('ul-email').value.trim();
-      const err = document.getElementById('ul-err');
-      if(!name){ err.textContent='Add your first name so it goes on your card.'; return; }
-      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ err.textContent='That email doesn\'t look right. Check it and try again.'; return; }
-      { const sug=jaEmailSuggest(email), ei=document.getElementById('ul-email');
-        if(sug && ei.dataset.kept!==email){ ei.dataset.kept=email; err.innerHTML='Did you mean <button type="button" class="sug" data-fix="'+esc(sug)+'">'+esc(sug)+'</button>? Tap it to fix, or tap Unlock again to keep yours.'; window.dispatchEvent(new CustomEvent('ja:track',{detail:'Email typo caught'})); return; } }
-      let phone = '';
-      const rawPhone = phoneIn.value.trim();
-      if(rawPhone){
-        let d = rawPhone.replace(/\D/g,''); if(d.length===11 && d[0]==='1') d = d.slice(1);
-        if(d.length!==10 || /^[01]/.test(d)){ err.textContent='That phone number doesn\'t look right. Use a 10-digit US number, or leave it blank.'; return; }
-        if(!document.getElementById('ul-sms').checked){ err.textContent='Check the box to get texts, or clear the phone number to skip.'; return; }
-        phone = d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6);
-      }
-      err.textContent=''; const btn=document.getElementById('ul-go'); btn.disabled=true; btn.textContent='Unlocking…';
-      const extra={score, rank:tier, verdict:h, phone, sms: phone ? 'yes' : 'no', consentAt: phone ? new Date().toISOString() : ''};
-      logToSheet(name, email, extra);
-      subscribe(name, email, extra).then(ok=>{
-        window.dispatchEvent(new CustomEvent('ja:track',{detail:'Game: unlocked score'+(ok?'':' (signup failed)')}));
-        if(phone) window.dispatchEvent(new CustomEvent('ja:track',{detail:'Game: phone opt-in'}));
-        reveal(name, score, tier, h, top);
-      });
-    });
-  }
-
-  function subscribe(name, email, extra){
-    return new Promise(res=>{
-      if(!MC_POST){ res(false); return; }
-      const cb='mc_cb_'+Date.now();
-      const url = MC_POST.replace('/subscribe/post?','/subscribe/post-json?') + '&EMAIL='+encodeURIComponent(email)+'&FNAME='+encodeURIComponent(name)+'&SCORE='+encodeURIComponent(extra.score)+'&RANK='+encodeURIComponent(extra.rank)+'&VERDICT='+encodeURIComponent(extra.verdict)+'&ANSWERS='+encodeURIComponent(picks.map((p,k)=>(k+1)+':'+label[p]).join(', '))+(extra.phone ? '&PHONE='+encodeURIComponent(extra.phone)+'&SMSOPTIN=yes' : '')+'&c='+cb;
-      const s=document.createElement('script'); let done=false;
-      const finishCb = ok=>{ if(done) return; done=true; try{ delete window[cb]; }catch(_){} s.remove(); res(ok); };
-      window[cb] = r => finishCb(!!r && (r.result==='success' || /already subscribed/i.test(r.msg||'')));
-      s.onerror = ()=>finishCb(false); setTimeout(()=>finishCb(false), 8000);
-      s.src=url; document.body.appendChild(s);
-    });
-  }
-
-  function logToSheet(name, email, extra){
-    if(!SHEET_POST) return;
-    const body = JSON.stringify({name, email, phone:extra.phone, sms_consent:extra.sms, consent_at:extra.consentAt, score:extra.score, rank:extra.rank, verdict:extra.verdict,
-      answers: picks.map(p=>label[p]), source: document.referrer ? new URL(document.referrer).hostname : 'direct'});
-    try{ fetch(SHEET_POST, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body}); }catch(_){}
-  }
-
-  function reveal(name, score, tier, verdictLine, top){
-    const rows = picks.map((p,k)=>`<li><span class="bd-q">${esc(cases[k])}</span><span class="bd-a bd-${p}">You said: ${label[p]}</span><span class="bd-t">${esc(takes[k][p])}</span></li>`).join('');
-    card.innerHTML = `<div class="count">Unlocked · ${esc(name)}</div>
-      <div class="score-row"><div class="score-big"><b>${score}</b><span>/100</span></div><div><div class="score-tier">${tier}</div><p style="margin:6px 0 0">${esc(verdictLine)}</p></div></div>
-      <div class="score-card"><img id="score-img" alt="Your Problem Score card"></div>
-      <div class="choices"><button type="button" class="me" id="save-card">Save card</button><button type="button" class="share-them" id="share-them">Send this to them</button></div>
-      <p class="share-msg" id="share-msg" aria-live="polite"></p>
-      ${PLAYER}
-      <h4 class="bd-title">Your full breakdown</h4>
-      <ol class="breakdown">${rows}</ol>
-      <div class="choices"><button type="button" id="again">Play again</button></div>`;
-    document.getElementById('again').addEventListener('click',()=>{ i=0; picks=[]; card.innerHTML=fresh; bind(); show(); });
-    drawCard(name, score, tier, verdictLine).then(canvas=>{
-      const img=document.getElementById('score-img'); img.src=canvas.toDataURL('image/png');
-      document.getElementById('save-card').addEventListener('click', ()=>{
-        window.dispatchEvent(new CustomEvent('ja:track',{detail:'Game: saved score card'}));
-        canvas.toBlob(async blob=>{
-          const file=new File([blob],'my-problem-score.png',{type:'image/png'});
-          try{ if(navigator.canShare && navigator.canShare({files:[file]})){ await navigator.share({files:[file], title:'My Problem Score', text:'Who\'s the problem? Take the test: jayactivist.com/problem'}); return; } }catch(_){ }
-          const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='my-problem-score.png'; document.body.appendChild(a); a.click(); a.remove();
-        },'image/png');
-      });
-    });
-  }
-
-  async function drawCard(name, score, tier, verdictLine){
-    try{ await Promise.all([document.fonts.load('120px Shrikhand'), document.fonts.load('700 40px Manrope'), document.fonts.load('600 30px "IBM Plex Mono"')]); }catch(_){}
-    const W=1080,H=1920,c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
-    const FLAME='#d2481c', GOLD='#e4a72b', OX='#3a0d12', CREAM='#fff8ef';
-    x.fillStyle=FLAME; x.fillRect(0,0,W,H);
-    x.save(); x.translate(W/2, 860);
-    for(let a=0;a<60;a++){ x.rotate(Math.PI*2/60); if(a%2) continue; x.beginPath(); x.moveTo(0,0); x.lineTo(1600,-84); x.lineTo(1600,84); x.closePath(); x.fillStyle='rgba(228,167,43,.28)'; x.fill(); }
-    x.restore();
-    x.textAlign='center'; x.textBaseline='alphabetic';
-    const shadowText=(t,y,font,fill,off)=>{ x.font=font; x.fillStyle=OX; x.fillText(t,W/2+off,y+off); x.fillStyle=fill; x.fillText(t,W/2,y); };
-    x.font='600 34px "IBM Plex Mono", monospace'; x.fillStyle=CREAM; x.fillText('WHO’S THE PROBLEM?', W/2, 190);
-    let nm=name.length>14?name.slice(0,14)+'…':name; let size=nm.length>9?120:150;
-    shadowText(nm, 420, `${size}px Shrikhand, Georgia, serif`, CREAM, 8);
-    x.font='600 38px "IBM Plex Mono", monospace'; x.fillStyle=CREAM; x.fillText('PROBLEM SCORE', W/2, 560);
-    shadowText(String(score), 1000, '440px Shrikhand, Georgia, serif', GOLD, 14);
-    x.font='700 60px Manrope, sans-serif'; x.fillStyle=CREAM; x.fillText('/ 100', W/2, 1090);
-    x.font='700 56px Manrope, sans-serif'; const tw=x.measureText(tier).width+80;
-    x.fillStyle=OX; x.fillRect((W-tw)/2, 1170, tw, 104); x.fillStyle=GOLD; x.fillText(tier, W/2, 1240);
-    x.font='600 46px Manrope, sans-serif'; x.fillStyle=CREAM; x.fillText(verdictLine, W/2, 1380);
-    x.fillStyle=CREAM; x.fillRect(120, 1560, W-240, 4);
-    x.font='600 40px "IBM Plex Mono", monospace'; x.fillText('Take the test → jayactivist.com/problem', W/2, 1660);
-    shadowText('Jay Activist', 1800, '80px Shrikhand, Georgia, serif', CREAM, 5);
-    return c;
-  }
-  function cover(){
-    card.classList.add('is-cover');
-    card.innerHTML = `<div class="cover-rays" aria-hidden="true"></div>
-      <div class="gcover">
-        <span class="cover-stamp">Case file · Confidential</span>
-        <p class="cover-title">Are <em>you</em> the problem?</p>
-        <p class="cover-sub">10 situationships. Answer honestly. Get your verdict and your Problem Score.</p>
-        <button type="button" class="cover-start" id="cover-start">Start the test</button>
-        <div class="cover-meta">Takes about a minute</div>
-      </div>`;
-    document.getElementById('cover-start').addEventListener('click', ()=>{
-      window.dispatchEvent(new CustomEvent('ja:track',{detail:'Game: tapped start'}));
-      card.classList.remove('is-cover'); card.innerHTML = fresh; bind(); show();
-      const first = document.getElementById('btn-me'); if(first) first.focus({preventScroll:true});
-    });
-  }
-  cover();
-
-  document.querySelectorAll('[data-copy]').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      const el = document.getElementById(btn.dataset.copy);
-      const done = ()=>{ btn.textContent='Copied'; setTimeout(()=>btn.textContent='Copy',1600); };
-      const fallback = ()=>{ const r=document.createRange(); r.selectNodeContents(el); const s=getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent='Selected'; };
-      try{ navigator.clipboard.writeText(el.textContent).then(done,fallback); }catch(_){ fallback(); }
-    });
-  });
-})();
-
-
 /* ---------- inline email signup ---------- */
 (function(){
   const f=document.getElementById('nl-form'); if(!f) return;
@@ -1272,29 +599,16 @@ function jaEmailSuggest(e){
   });
 })();
 
-/* ---------- hide past shows ---------- */
+/* ---------- menu ---------- */
 (function(){
-  const list=document.getElementById('show-list'), empty=document.getElementById('shows-empty'); if(!list) return;
-  const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
-  let left=0;
-  list.querySelectorAll('li.show[data-date]').forEach(li=>{
-    const [y,m,d]=li.dataset.date.split('-').map(Number);
-    if(new Date(y,m-1,d) < today) li.remove(); else left++;
-  });
-  if(!left){ list.hidden=true; empty.hidden=false; }
-})();
-/* ---------- mobile menu ---------- */
-(function(){
-  const bar=document.querySelector('.bar'), btn=document.getElementById('menu-btn'), menu=document.getElementById('main-menu');
-  if(!btn) return;
-  const set=o=>{bar.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close menu':'Open menu');};
-  btn.addEventListener('click',()=>set(!bar.classList.contains('open')));
+  const btn=document.getElementById('menu-btn'), menu=document.getElementById('main-menu'), close=document.getElementById('menu-close');
+  const set=o=>{ menu.hidden=!o; btn.setAttribute('aria-expanded',o); document.documentElement.style.overflow=o?'hidden':''; };
+  btn.addEventListener('click',()=>{ set(true); close.focus(); });
+  close.addEventListener('click',()=>{ set(false); btn.focus(); });
   menu.addEventListener('click',e=>{ if(e.target.closest('a')) set(false); });
-  document.addEventListener('keydown',e=>{ if(e.key==='Escape') set(false); });
-  document.addEventListener('click',e=>{ if(bar.classList.contains('open') && !bar.contains(e.target)) set(false); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape' && !menu.hidden){ set(false); btn.focus(); } });
 })();
 </script>
-
 
 <!-- Analytics: GoatCounter (no cookies). Dashboard: https://jayactivist.goatcounter.com -->
 <script data-goatcounter="https://jayactivist.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -1305,8 +619,8 @@ function jaEmailSuggest(e){
   }
   window.addEventListener('ja:track', e=>send(e.detail));
   function label(a){
-    const href=a.href||'', card=a.closest('.rel,.vid,.show');
-    const name=card && card.querySelector('h3') ? card.querySelector('h3').textContent.trim() : (a.textContent||'').trim().replace(/\s+/g,' ');
+    const href=a.href||'', card=a.closest('.rel,.vid');
+    const name=card && card.querySelector('.t') ? card.querySelector('.t').textContent.trim() : (a.textContent||'').trim().replace(/\s+/g,' ');
     if(href.includes('mailchi.mp')) return 'Email signup click';
     if(href.includes('.ics')||href.includes('calendar.google')) return 'Calendar: '+name;
     if(href.includes('/concert')||href.includes('posh.vip')) return 'Tickets: '+name;
